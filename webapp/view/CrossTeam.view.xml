@@ -1,0 +1,274 @@
+<mvc:View controllerName="Capacity-Planning.Capacity_Planning_App.controller.CrossTeam" xmlns:l="sap.ui.layout"
+	xmlns:unified="sap.ui.unified" xmlns:plugins="sap.ui.table.plugins" xmlns:tnt="sap.tnt" xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.uxap"
+	xmlns:core="sap.ui.core" xmlns:mc="sap.suite.ui.microchart" xmlns:t="sap.ui.table" xmlns="sap.m" xmlns:f="sap.f"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data">
+	<tnt:ToolPage id="toolPage_crossteamid">
+		<tnt:mainContents class="sapTntToolPageWithHeader sapTntToolPageContentWrapper">
+			<u:ObjectPageLayout id="ObjectPageLayout1_crossteamid" enableLazyLoading="false" showFooter="true" useIconTabBar="true" upperCaseAnchorBar="false">
+				<u:headerTitle>
+					<u:ObjectPageDynamicHeaderTitle>
+						<u:expandedHeading>
+							<Title text="Release Board" wrapping="true"/>
+							<!--                                <:ObjectMarker type="Favorite" class="sapUiTinyMarginBegin"/>-->
+						</u:expandedHeading>
+						<u:snappedHeading>
+							<FlexBox fitContainer="true" alignItems="Center">
+								<Title text="{TeamDetailsModel>/jiraProject}" wrapping="true"/>
+							</FlexBox>
+						</u:snappedHeading>
+						<u:actions>
+						
+							<ObjectStatus id="timer_crossteamid" text="" state="Success" visible="false"/>
+							<!--<Button id="timeCounter_crossteamid" text="Timer" press="onPressCounter" type="Transparent" tooltip="timer" visible="true"></Button>-->
+						</u:actions>
+					</u:ObjectPageDynamicHeaderTitle>
+				</u:headerTitle>
+				<!--<u:headerContent>-->
+				<!--	<FlexBox wrap="Wrap" fitContainer="true">-->
+				<!--		<VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">-->
+				<!--			<Title id="currentSprintId" text="Active Sprint" class="sapUiTinyMarginBottom"/>-->
+				<!--			<Label id="current_takt"/>-->
+				<!--		</VBox>-->
+				<!--		<VBox class="sapUiSmallMarginBottom sapUiLargeMarginEnd">-->
+				<!--			<Title text="Start Date" class="sapUiTinyMarginBottom"/>-->
+				<!--			<Label id="selectedDateFrom" text=""/>-->
+				<!--		</VBox>-->
+				<!--		<VBox class="sapUiSmallMarginBottom sapUiLargeMarginEnd">-->
+				<!--			<Title text="End Date" class="sapUiTinyMarginBottom"/>-->
+				<!--			<Label id="selectedDateTo" text=""/>-->
+				<!--		</VBox>-->
+				<!--		<VBox class="sapUiSmallMarginBottom sapUiLargeMarginEnd">-->
+				<!--			<Title text="Total Working Days" class="sapUiTinyMarginBottom"/>-->
+				<!--			<Label id="workingDaysvisible" text="10" visible="true"/>-->
+				<!--			<Label id="workingDays" text="10" visible="false"/>-->
+				<!--		</VBox>-->
+				<!--		<VBox class="sapUiSmallMarginBottom sapUiLargeMarginEnd">-->
+				<!--			<Title text="Planning in" class="sapUiTinyMarginBottom"/>-->
+				<!--			<Label id="planninginLblId" text="{= ${TeamDetailsModel>/isPlanninginHours}===true ? 'Hours': 'Days'}" visible="true"/>-->
+				<!--		</VBox>-->
+				<!--	</FlexBox>-->
+				<!--</u:headerContent>-->
+				<u:sections>
+					<u:ObjectPageSection id="planning_section_crossteamid">
+						<u:subSections>
+							<u:ObjectPageSubSection titleUppercase="false">
+								<u:blocks>
+									<VBox>
+										<!--<HBox class="sapUiContentPadding">-->
+										<!--	<t:Table id="EffortTable_crossteamid" width="89%" rows="{/columns}" selectionMode="None" visibleRowCount="2" ariaLabelledBy="title"-->
+										<!--		alternateRowColors="true" class="sapUiNoMarginTop">-->
+										<!--		<t:columns></t:columns>-->
+										<!--	</t:Table>-->
+										<!--</HBox>-->
+										<!-- </HBox> -->
+										<t:TreeTable id="Availability_crossteamid" rows="{path:'EpciReleaseModel>/releases'}" selectionMode="None">
+											<!--                                             rows="{path:\'SummaryEpciReleaseModel>/Backlog/Items\', parameters: {arrayNames:[\'categories\']}}"-->
+											<t:extension>
+												<OverflowToolbar style="Clear">
+													<SegmentedButton id="componentSegmentedButton_crossteamid" width="70%" selectionChange="onQuickFilter" items="{ path: 'QuickFilterModel>/Details' }"
+														selectedKey="all">
+														<items>
+															<SegmentedButtonItem width="15%" text="{QuickFilterModel>Filter}" key="{QuickFilterModel>Filter}"/>
+														</items>
+													</SegmentedButton>
+													<ToolbarSpacer/>
+													<!-- <Button icon="sap-icon://decline" tooltip="clear selection" press="clearSelection"/> -->
+													<!--<Button id="planningTemplaeid" type="Transparent" press="onPressplanningTemplate" text="Template" tooltip="Planning Template" visible="true"/>-->
+													<!--<MenuButton id="menuOperationsId_crossteamid" class="sapUiTinyMarginEnd" tooltip="Menu" text="Menu">-->
+													<!--	<menu>-->
+													<!--		<Menu itemSelected="onMenuAction">-->
+													<!--			<MenuItem id="editSummary" icon="sap-icon://edit" text="Edit Summary" class="sapUiTinyMarginEnd" press="toEditSummary"/>-->
+													<!--			<MenuItem id="newItemButtonId" icon="sap-icon://create" text="Create Item" class="sapUiTinyMarginEnd" press="onCreateNewItem"/>-->
+													<!--			<MenuItem id="cloneItemButtonId" icon="sap-icon://copy" text="Clone Item" press="cloneItem" class="sapUiTinyMarginEnd"/>-->
+													<!--			<MenuItem icon="sap-icon://copy" text="Clone By Key" tooltip="Clone By Key" press="onClonebyKeyConfirm"/>-->
+													<!--			<MenuItem id="closeBulkItemId" icon="sap-icon://multiselect-all" text="Bulk Closure" press="closeBulkItems" class="sapUiTinyMarginEnd"/>-->
+													<!--			<MenuItem id="planningTemplaeid" icon="sap-icon://excel-attachment" press="onPressplanningTemplate" text="Planning Excel"-->
+													<!--				tooltip="Planning Template" visible="true"/>-->
+													<!--			<MenuItem text="Jira Sync Logs" icon="sap-icon://quality-issue" press="checkLogs" class="sapUiTinyMarginEnd"/>-->
+																<!--<MenuItem icon="sap-icon://shortcut" text="Shortcuts" tooltip="Show Shortcuts" press="onPressViewShortcuts"/>-->
+													<!--		</Menu>-->
+													<!--	</menu>-->
+													<!--</MenuButton>-->
+													<!--<Button id="editSummarybtnId_crossteamid" text="Edit" type="Emphasized" class="sapUiTinyMarginEnd" press="toEditSummary"/>-->
+													<!--<Button id="groupByFilterId_crossteamid" text="Group By" tooltip="Quick Filter" press="onPressQuickFilterSettings">-->
+													<!--	<customData>-->
+													<!--		<core:CustomData key="multi" value="true"/>-->
+													<!--	</customData>-->
+													<!--</Button>-->
+													<Button id="clearFilterId_crossteamid" text="Clear Filter" tooltip="clear selection" press="clearSelection"/>
+													<Button id="userPreferenceId_crossteamid" icon="sap-icon://user-settings" tooltip="Settings" type="Transparent" press="onPressUserSettings">
+														<customData>
+															<core:CustomData key="multi" value="true"/>
+														</customData>
+													</Button>
+													<Button icon="sap-icon://collapse-all" type="Transparent" tooltip="Collapse All" press="onCollapseAll"/>
+													<Button icon="sap-icon://expand-all" tooltip="Expand All" type="Transparent" press="onExpandFirstLevel"/>
+												</OverflowToolbar>
+											</t:extension>
+											<t:rowSettingsTemplate>
+												<t:RowSettings highlight="{path: 'EpciReleaseModel>priority', formatter: '.formatter.formatPriorityStatusState'}"
+													highlightText="{ path: 'EpciReleaseModel>priority', formatter: '.formatter.formatPriorityStatusState' }"/>
+											</t:rowSettingsTemplate>
+											<t:columns>
+												<t:Column width="9.75%" filterProperty="summary" sortProperty="summary">
+													<Label text="Epics/Backlogs"/>
+													<t:template>
+														<l:VerticalLayout class="sapUiNoPadding">
+															<Input id="inputSummary_crossteamid" value="{EpciReleaseModel>summary}" visible="false" type="Text" editable="true"/>
+															<Link id="textSummary_crossteamid" text="{EpciReleaseModel>summary}" target="_blank" wrapping="true" visible="true"
+																emphasized="{= !!${EpciReleaseModel>priority}}" href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>
+														</l:VerticalLayout>
+													</t:template>
+												</t:Column>
+												<!-- <t:Column width="5.5%" filterProperty="priority" sortProperty="priority">
+													<Label text="Priority"/>
+													<t:template>
+														<ObjectStatus text="{EpciReleaseModel>priority}" state="{ path: 'EpciReleaseModel>priority', formatter: '.formatter.formatPriorityStatusState' }"/>
+													</t:template>
+												</t:Column> -->
+												
+												
+												
+												
+												<!--<t:Column width="8.5%" filterProperty="version" sortProperty="version" visible="true">-->
+												<!--	<Label text="Version"/>-->
+												<!--	<t:template>-->
+												<!--		<Input value="{EpciReleaseModel>version}"/>-->
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+												<!--	</t:template>-->
+												<!--</t:Column>-->
+												<t:Column width="8.5%" filterProperty="DTAPPSFIN1" sortProperty="DTAPPSFIN1" visible="true">
+													<Label text="DTAPPSFIN1"/>
+													<t:template>
+														<Input value="{EpciReleaseModel>DTAPPSFIN1}"/>
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+													</t:template>
+												</t:Column>
+												<t:Column width="8.5%" filterProperty="DTAPPSFIN2" sortProperty="DTAPPSFIN2" visible="true">
+													<Label text="DTAPPSFIN2"/>
+													<t:template>
+														<Input value="{EpciReleaseModel>DTAPPSFIN2}"/>
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+													</t:template>
+												</t:Column>
+												<t:Column width="8.5%" filterProperty="DTAPPSGGN" sortProperty="DTAPPSGGN" visible="true">
+													<Label text="DTAPPSGGN"/>
+													<t:template>
+														<Input value="{EpciReleaseModel>DTAPPSGGN}"/>
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+													</t:template>
+												</t:Column>
+												<t:Column width="8.5%" filterProperty="DTAPPSLOGISTICS1" sortProperty="DTAPPSLOGISTICS1" visible="true">
+													<Label text="DTAPPSLOGISTICS1"/>
+													<t:template>
+														<Input value="{EpciReleaseModel>DTAPPSLOGISTICS1}"/>
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+													</t:template>
+												</t:Column>
+												<t:Column width="8.5%" filterProperty="DTAPPSLOGISTICS2" sortProperty="DTAPPSLOGISTICS2" visible="true">
+													<Label text="DTAPPSLOGISTICS2"/>
+													<t:template>
+														<Input value="{EpciReleaseModel>DTAPPSLOGISTICS2}"/>
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+													</t:template>
+												</t:Column>
+												<t:Column width="8.5%" filterProperty="ECMINT" sortProperty="ECMINT" visible="true">
+													<Label text="ECMINT"/>
+													<t:template>
+														<Input value="{EpciReleaseModel>ECMINT}"/>
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+													</t:template>
+												</t:Column>
+												<t:Column width="8.5%" filterProperty="ECMCORE" sortProperty="ECMCORE" visible="true">
+													<Label text="ECMCORE"/>
+													<t:template>
+														<Input value="{EpciReleaseModel>ECMCORE}"/>
+														<!-- href="https://jira.tools.sap/browse/{EpciReleaseModel>key}"/>													</t:template> -->
+													</t:template>
+												</t:Column>
+												
+												<t:Column width="6%" hAlign="Center">
+													<Label text="Logged Effor(FTE)"/>
+													<t:template>
+														<ObjectStatus text="{EpciReleaseModel>totalloggedeffort}"/>
+													</t:template>
+												</t:Column>
+												<!--<t:Column width="5%" hAlign="Center">-->
+												<!--	<Label text="Transfer"/>-->
+												<!--	<t:template>-->
+												<!--		<HBox justifyContent="Center">-->
+												<!--			<Button type="Transparent" enabled="true" id="localsave" visible="{= !!${EpciReleaseModel>priority}}" tooltip="Confirm"-->
+												<!--				icon="sap-icon://complete" press="onuserpressconfirm"/>-->
+															<!-- press="setEfforts"/> -->
+												<!--			<Button type="Transparent" enabled="true" id="localItemRemove" visible="{= !!${EpciReleaseModel>priority}}" tooltip="Remove Item"-->
+												<!--				icon="sap-icon://decline" press="deleteRow"/>-->
+												<!--		</HBox>-->
+												<!--	</t:template>-->
+												</t:Column>
+												<!--<t:Column width="3%" hAlign="Center">-->
+												<!--	<Label text="Jira Confirm"/>-->
+												<!--	<t:template>-->
+														<!--<HBox justifyContent="Center">-->
+												<!--		<Button type="Transparent" enabled="true" id="jiraItemSync" visible="{= !!${EpciReleaseModel>priority}}" tooltip="Sync Item"-->
+												<!--			icon="sap-icon://synchronize" press="onSelectSingleJiraSync"/>-->
+														<!-- <Button type="Transparent" enabled="false" id="jiraItemDelete" visible="{= !!${EpciReleaseModel>priority}}" tooltip="Delete Jira Item" -->
+														<!-- icon="sap-icon://delete" press="deleteRow"/> -->
+														<!--</HBox>-->
+												<!--	</t:template>-->
+												<!--</t:Column>-->
+												
+												
+												<!--<t:Column width="6%" visible="false" hAlign="Center">-->
+												<!--	<Label text="Scope Change"/>-->
+												<!--	<t:template>-->
+												<!--		<ComboBox items="{ path: 'scopeChangeModel>/Details', sorter: { path: 'name' } }" visible="{= !!${EpciReleaseModel>priority}}"-->
+												<!--			selectionChange="onSelectSpillOver" selectedKey="{EpciReleaseModel>spillOverType}">-->
+												<!--			<core:Item key="{scopeChangeModel>name}" text="{scopeChangeModel>name}"/>-->
+												<!--		</ComboBox>-->
+														<!--<CheckBox visible="{= !!${EpciReleaseModel>priority}}" select="onSelectSpillOverCheckBox" selected="{= !!${EpciReleaseModel>isSpillOver}}" />-->
+												<!--	</t:template>-->
+												<!--</t:Column>-->
+												<!--<t:Column width="8.5%" hAlign="Center" visible="false">-->
+												<!--	<Label text="Quick Actions"/>-->
+												<!--	<t:template>-->
+												<!--		<l:VerticalLayout class="sapUiNoPadding">-->
+												<!--			<Button text="Log work" type="Transparent" ariaHasPopup="Menu" enabled="true" press="onPressWorklog"-->
+												<!--				visible="{= !!${EpciReleaseModel>priority}}">-->
+												<!--				<dependents>-->
+												<!--					<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.worklog" type="XML"/>-->
+												<!--				</dependents>-->
+												<!--			</Button>-->
+												<!--			<Button text="Change status" type="Transparent" ariaHasPopup="Menu" enabled="true" press="onPressStatus"-->
+												<!--				visible="{= !!${EpciReleaseModel>priority}}">-->
+												<!--				<dependents>-->
+												<!--					<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.status" type="XML"/>-->
+												<!--				</dependents>-->
+												<!--			</Button>-->
+												<!--		</l:VerticalLayout>-->
+												<!--	</t:template>-->
+												<!--</t:Column>-->
+											</t:columns>
+											<!--<t:footer>-->
+											<!--	<OverflowToolbar>-->
+											<!--		<ToolbarSpacer/>-->
+											<!--		<Button text="Save" id="save1" width="6rem" type="Emphasized" press="setAvailableEfforts"/>-->
+											<!--	</OverflowToolbar>-->
+											<!--</t:footer>-->
+										</t:TreeTable>
+									</VBox>
+								</u:blocks>
+							</u:ObjectPageSubSection>
+						</u:subSections>
+					</u:ObjectPageSection>
+				</u:sections>
+				<u:footer>
+					<OverflowToolbar id="overflowRToolBarbarId_crossteamid">
+						<ToolbarSpacer/>
+						<Button text="Save" id="save1_crossteamid" type="Emphasized" width="6rem" press="setAvailableEfforts"/>
+						<Button id="jiraSyncid_crossteamid" class="sapUiTinyMarginEnd" text="Jira Sync" tooltip="Update JiraBoard" press="jiraSync"/>
+					</OverflowToolbar>
+				</u:footer>
+			</u:ObjectPageLayout>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+</mvc:View>

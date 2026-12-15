@@ -1,0 +1,58 @@
+{
+	"navigation": [{
+			"title": "Sprint Board",
+			"icon": "sap-icon://user-edit",
+			"expanded": true,
+			"visibility":true,
+			"key": "RouteHome",
+			"items": []
+		}, {
+			"title": "Stand-Up",
+			"icon": "sap-icon://group",
+			"expanded": false,
+			"visibility": true,
+			"key": "HelloJiraHome",
+			"items": []
+		},
+		{
+			"title": "Release Utilization",
+			"icon": "sap-icon://manager-insight",
+			"expanded": false,
+			"visibility":true,
+			"key": "releaseView",
+			"items": []
+		},
+		{
+			"title": "Holiday Calendar",
+			"icon": "sap-icon://calendar",
+			"expanded": false,
+			"visibility":true,
+			"key": "holidayCalendar",
+			"items": []
+		},
+		{
+			"title": "Epic Mapping",
+			"icon": "sap-icon://checklist-2",
+			"expanded": false,
+			"visibility":false,
+			"key": "epicConf",
+			"items": []
+		},
+		  {
+			"title": "User & Roles",
+			"icon": "sap-icon://user-edit",
+			"expanded": false,
+			"visibility" :false,
+			"key": "userRoles",
+			"items": []
+		},
+		{
+			"title": "Settings",
+			"icon": "sap-icon://settings",
+			"expanded": false,
+			"visibility" :false,
+			"key": "settings",
+			"items": []
+		}
+	]
+}

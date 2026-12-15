@@ -1,0 +1,182 @@
+[
+    {
+        "id": "60a2301cb58f93e5009e5e0f",
+        "employeeId": "I518747",
+        "employeeName": "Rajat Jain",
+        "startDate": "2021-08-19",
+        "endDate": "2021-08-21",
+        "remark": "Leave",
+        "location": null
+    },
+    {
+        "id": "60a259b7b58f93e5009e5e10",
+        "employeeId": "i338063",
+        "employeeName": "Gaurav Kumar",
+        "startDate": "May 18, 2021, 5:25:00 PM",
+        "endDate": "May 21, 2021, 5:25:00 PM",
+        "remark": "Gaurav's leave",
+        "location": null
+    },
+    {
+        "id": "60a259f0b58f93e5009e5e11",
+        "employeeId": "i338063",
+        "employeeName": "Gaurav Kumar",
+        "startDate": "May 18, 2021, 5:25:00 PM",
+        "endDate": "May 21, 2021, 5:25:00 PM",
+        "remark": "Gaurav's leave",
+        "location": null
+    },
+    {
+        "id": "60d07adb2d77eb7f9d2d00d2",
+        "employeeId": "I311368",
+        "employeeName": "Sameer Singh",
+        "startDate": "2021-04-12T18:30:00.000Z",
+        "endDate": "2021-04-14T18:30:00.000Z",
+        "remark": "test leave",
+        "location": null
+    },
+    {
+        "id": "60d486eba5409327cf9eabb7",
+        "employeeId": "I311368",
+        "employeeName": "Sameer Singh",
+        "startDate": "2021-08-14T18:30:00.000Z",
+        "endDate": "2021-08-17T18:30:00.000Z",
+        "remark": "Sameer on leave",
+        "location": null
+    },
+    {
+        "id": "60d4898fa5409327cf9eabba",
+        "employeeId": "I502657",
+        "employeeName": "Sarika Dubey",
+        "startDate": "2021-08-17T18:30:00.000Z",
+        "endDate": "2021-08-18T18:30:00.000Z",
+        "remark": "Sarika on leave",
+        "location": null
+    },
+    {
+        "id": "60d489b9a5409327cf9eabbb",
+        "employeeId": "I311077",
+        "employeeName": "Prabir Mallick",
+        "startDate": "2021-06-20T18:30:00.000Z",
+        "endDate": "2021-06-21T18:30:00.000Z",
+        "remark": "Prabir on leave",
+        "location": null
+    },
+    {
+        "id": "60d55daba5409327cf9eabc0",
+        "employeeId": "I305069",
+        "employeeName": "Dipali Duggal",
+        "startDate": "2021-08-17T18:30:00.000Z",
+        "endDate": "2021-08-18T18:30:00.000Z",
+        "remark": "Dipali on leave test",
+        "location": null
+    },
+    {
+        "id": "60d5651ca5409327cf9eabc9",
+        "employeeId": "C5168046",
+        "employeeName": "Kranthi Kumar",
+        "startDate": "2021-5-27",
+        "endDate": "2021-5-29",
+        "remark": "Kranti on leave",
+        "location": null
+    },
+    {
+        "id": "60d56668a5409327cf9eabca",
+        "employeeId": "I335962",
+        "employeeName": "Balajee Bhaskaran",
+        "startDate": "2021-09-17T18:30:00.000Z",
+        "endDate": "2021-09-19T18:30:00.000Z",
+        "remark": "Balajee on leave",
+        "location": null
+    },
+    {
+        "id": "60d566c7a5409327cf9eabcb",
+        "employeeId": "I311368",
+        "employeeName": "Sameer Singh",
+        "startDate": "2021-05-19T18:30:00.000Z",
+        "endDate": "2021-05-20T18:30:00.000Z",
+        "remark": "sameer leave",
+        "location": null
+    },
+    {
+        "id": "60d5675ca5409327cf9eabcc",
+        "employeeId": "I504590",
+        "employeeName": "Sakshi Garg",
+        "startDate": "2021-05-26T18:30:00.000Z",
+        "endDate": "2021-05-28T18:30:00.000Z",
+        "remark": "Sakshi on leave",
+        "location": null
+    },
+    {
+        "id": "60d5730ea5409327cf9eabcd",
+        "employeeId": "I502657",
+        "employeeName": "Sarika Dubey",
+        "startDate": "2021-05-18T18:30:00.000Z",
+        "endDate": "2021-05-20T18:30:00.000Z",
+        "remark": "Sarika on leave",
+        "location": null
+    },
+    {
+        "id": "60d57947a5409327cf9eabce",
+        "employeeId": "I353600",
+        "employeeName": "Debjit Chakraborty",
+        "startDate": "2021-05-17T18:30:00.000Z",
+        "endDate": "2021-05-18T18:30:00.000Z",
+        "remark": "Debjit on leave",
+        "location": null
+    },
+    {
+        "id": "60d82040a5409321d365cc6a",
+        "employeeId": "I504590",
+        "employeeName": "Sakshi Garg",
+        "startDate": "2021-07-01T18:30:00.000Z",
+        "endDate": "2021-07-02T18:30:00.000Z",
+        "remark": "Sakshi on leave",
+        "location": null
+    },
+    {
+        "id": "60d820e2a5409321d365cc6b",
+        "employeeId": "I353600",
+        "employeeName": "Debjit Chakraborty",
+        "startDate": "2021-07-01T18:30:00.000Z",
+        "endDate": "2021-07-02T18:30:00.000Z",
+        "remark": "Debjit on leave",
+        "location": null
+    },
+    {
+        "id": "60dacb3ea5409321d365cc6c",
+        "employeeId": "I518747",
+        "employeeName": "Rajat Jain",
+        "startDate": "2021-08-16T18:30:00.000Z",
+        "endDate": "2021-08-19T18:30:00.000Z",
+        "remark": "Dummy leave",
+        "location": null
+    },
+    {
+        "id": "60dd564fa5409321d34babfb",
+        "employeeId": "I518747",
+        "employeeName": "Rajat Jain",
+        "startDate": "2021-06-08T18:30:00.000Z",
+        "endDate": "2021-06-09T18:29:59.999Z",
+        "remark": "Rajat on Leave",
+        "location": null
+    },
+    {
+        "id": "60dd569ba5409321d34babfc",
+        "employeeId": "I335962",
+        "employeeName": "Balajee Bhaskaran",
+        "startDate": "2021-06-07T18:30:00.000Z",
+        "endDate": "2021-06-08T18:29:59.999Z",
+        "remark": "Balajee on Leave",
+        "location": null
+    },
+    {
+        "id": "60dd56aaa5409321d34babfd",
+        "employeeId": "I311077",
+        "employeeName": "Prabir Mallick",
+        "startDate": "2021-06-16T18:30:00.000Z",
+        "endDate": "2021-06-17T18:29:59.999Z",
+        "remark": "Prabir on Leave",
+        "location": null
+    }
+]

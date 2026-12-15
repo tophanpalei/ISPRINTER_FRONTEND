@@ -1,0 +1,180 @@
+{
+	"_version": "1.12.0",
+	"sap.app": {
+		"id": "Capacity-Planning.Capacity_Planning_App",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"sourceTemplate": {
+			"id": "ui5template.basicSAPUI5ApplicationProject",
+			"version": "1.40.12"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": false,
+		"rootView": {
+			"viewName": "Capacity-Planning.Capacity_Planning_App.view.masterPage",
+			"type": "XML",
+			"async": true,
+			"id": ""
+		},
+		"dependencies": {
+			"minUI5Version": "1.65.6",
+			"libs": {
+				"sap.ui.layout": {},
+				"sap.ui.core": {},
+				"sap.m": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "Capacity-Planning.Capacity_Planning_App.i18n.i18n"
+				}
+			},
+			"side": {
+				"type": "sap.ui.model.json.JSONModel",
+				"uri": "model/sideContent.json"
+			},
+			"UserModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"uri": "model/UserModel"
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"async": true,
+				"viewPath": "Capacity-Planning.Capacity_Planning_App.view",
+				"controlAggregation": "pages",
+				"controlId": "masterPage",
+				"clearControlAggregation": false
+			},
+			"routes": [
+				{
+					"name": "RouteHome",
+					"pattern": "Home",
+					"target": [
+						"Home"
+					]
+				},
+				{
+					"name": "HelloJiraHome",
+					"pattern": "HelloJiraHome",
+					"target": [
+						"HelloJiraHome"
+					]
+				},
+				{
+					"name": "releaseView",
+					"pattern": "releaseView",
+					"target": [
+						"releaseView"
+					]
+				},
+				{
+					"name": "holidayCalendar",
+					"pattern": "holidayCalendar",
+					"target": [
+						"holidayCalendar"
+					]
+				},
+				{
+					"name": "epicConf",
+					"pattern": "epicConf",
+					"target": [
+						"epicConf"
+					]
+				},
+				{
+					"name": "userRoles",
+					"pattern": "userRoles",
+					"target": [
+						"userRoles"
+					]
+				},
+				{
+					"name": "CrossTeam",
+					"pattern": "CrossTeam",
+					"target": [
+						"CrossTeam"
+					]
+				}
+			],
+			"targets": {
+				"TargetHome": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "Home",
+					"viewName": "Home"
+				},
+				"Home": {
+					"viewId": "Home",
+					"viewName": "Home"
+				},
+				"HelloJiraHome": {
+					"viewId": "HelloJiraHome",
+					"viewName": "HelloJiraHome"
+				},
+				"releaseView": {
+					"viewId": "releaseView",
+					"viewName": "releaseView"
+				},
+				"holidayCalendar": {
+					"viewId": "holidayCalendar",
+					"viewName": "holidayCalendar"
+				},
+				"epicConf": {
+					"viewId": "epicConf",
+					"viewName": "epicConf"
+				},
+				"userRoles": {
+					"viewId": "userRoles",
+					"viewName": "userRoles"
+				},
+				"CrossTeam": {
+					"viewId": "CrossTeam",
+					"viewName": "CrossTeam"
+				}
+			}
+		}
+	},
+	"sap.platform.hcp": {
+		"uri": "webapp",
+		"_version": "1.1.0"
+	}
+}

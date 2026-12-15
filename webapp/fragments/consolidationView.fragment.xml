@@ -1,0 +1,74 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls" xmlns:layout="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:c="sap.suite.ui.commons" xmlns:ui="sap.ui.table" xmlns:mc="sap.suite.ui.microchart">
+	<Dialog id="consolidationViewId" title='People View' contentHeight="80%" contentWidth="100%">
+		<content>
+			<HBox>
+				<VBox id="idVbox" height="80%"></VBox>
+				<ui:TreeTable id="TreeTableStatusSunburst" rows="{path:'BaseTableModelSunburst>/items/Details', parameters: {arrayNames:['backlog']}}"
+					enableSelectAll="false" ariaLabelledBy="title" selectionMode="None" visibleRowCount="5" class="sapUiSmallMarginTop">
+					<ui:extension></ui:extension>
+					<ui:columns>
+						<ui:Column hAlign="Left">
+							<Label text="Jira Item"/>
+							<ui:template>
+								<Link text="{BaseTableModelSunburst>name}" press="handleBacklogPress" wrapping="true"/>
+							</ui:template>
+						</ui:Column>
+						<ui:Column hAlign="Left">
+							<Label text="Efforts"/>
+							<ui:template>
+								<mc:InteractiveBarChart labelWidth="25%" selectionEnabled="false" visible="{BaseTableModelSunburst>type}">
+									<mc:bars>
+										<mc:InteractiveBarChartBar label="Estimated Time" value="{BaseTableModelSunburst>totaleffort}" class="bgcolorchange"/>
+										<mc:InteractiveBarChartBar label="Remaining Time" value="{BaseTableModelSunburst>remainingeffort}"/>
+										<mc:InteractiveBarChartBar label="Logged Time" value="{BaseTableModelSunburst>loggedeffort}"/>
+									</mc:bars>
+								</mc:InteractiveBarChart>
+							</ui:template>
+						</ui:Column>
+						<ui:Column hAlign="Left">
+							<Label text="Assignee/Status"/>
+							<ui:template>
+								<VBox>
+									<Text text="{BaseTableModelSunburst>responsible}"/>
+									<ObjectStatus id="idStatusHomeSunburst" class="sapUiTinyMarginTopBottom" text="{BaseTableModelSunburst>status}"
+										state="{ path: 'BaseTableModelSunburst>status', formatter: '.formatter.BacklogStatus' }"/>
+									<Text text="{BaseTableModelSunburst>itemtype}"/>
+								</VBox>
+							</ui:template>
+						</ui:Column>
+						<!--	<ui:Column hAlign="Left">
+							<Label text="Status"/>
+							<ui:template>
+								<ObjectStatus id="idStatusHomeSunburst" class="sapUiSmallMarginBottom" text="{BaseTableModelSunburst>status}"
+											state="{ path: 'BaseTableModelSunburst>status', formatter: '.formatter.BacklogStatus' }"/>
+							</ui:template>
+						</ui:Column>-->
+					</ui:columns>
+				</ui:TreeTable>
+			</HBox>
+		</content>
+		<OverflowToolbar>
+			<ToolbarSpacer/>
+			<!--<Button text="Current Planner" type="Emphasized" press="onPressDayPlannerButton"/>-->
+			<!--<MenuButton id="customizePlannerId" text="Customize planner">-->
+			<!--				<menu>-->
+			<!--					<Menu itemSelected="onPressDayPlannerButton">-->
+			<!--						<MenuItem text="Current Planner"/>-->
+			<!--						<MenuItem text="12:00 PM Planner"/>-->
+			<!--						<MenuItem text="14:00 PM Planner"/>-->
+			<!--						<MenuItem text="16:00 PM Planner"/>-->
+			<!--						<MenuItem text="18:00 PM Planner"/>-->
+			<!--					</Menu>-->
+			<!--				</menu>-->
+			<!--			</MenuButton>-->
+			<!--<Button id="DayPlannerId" text="Day Planner" type="Emphasized" press="onPressDayPlannerButton"/>-->
+			<Button text="Close" press="onChartCancelButton"/>
+		</OverflowToolbar>
+		<!--<endButton>-->
+		<!--	<Button text="Day Planner" type="Emphasized" press="onPressDayPlannerButton"/>-->
+		<!--	<Button text="Close" press="onChartCancelButton"/>-->
+		<!--</endButton>-->
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,24 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<ResponsivePopover id="actionSheetcounter" class="sapUiContentPadding" title="Time Boxing" placement="Bottom">
+		<beginButton>
+			<Button text="Start" id="startTime" icon="sap-icon://media-play" width="50%" press="onStart"/>
+		</beginButton>
+		<endButton>
+			<Button text="Stop " id="stopTime" icon="sap-icon://stop" width="50%" press="onSubmit" enabled = "false" />
+		</endButton>
+		<content>
+			<l:HorizontalLayout class="sapUiTinyPadding" >
+			<!--<Label text="Time" labelFor="inputTime" required="true"/>-->
+			<!--<Button text="+1" press="onPressone"/>-->
+			<Input id="inputTime" value="60" placeholder="mins" type="Number"/>
+			<!--<Button text="+5" press="onPressfive"/>-->
+	</l:HorizontalLayout>
+		</content>
+	</ResponsivePopover>
+</core:FragmentDefinition>
+<!--<ActionSheet id="actionSheetcounter" xmlns="sap.m" xmlns:core="sap.ui.core" core:require="{ MessageToast: 'sap/m/MessageToast' }"-->
+<!--	title="Choose Your Action" showCancelButton="true" placement="Bottom">-->
+<!--	<Label text="Time:" labelFor="inputTime" required="true"/>-->
+<!--    <Input id="inputTime" value="60" placeholder="mins"/>-->
+<!--	<Button text="Start Timer" icon="sap-icon://media-play" press="onLogin"/>-->
+<!--</ActionSheet>-->

@@ -1,0 +1,34 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:ui="sap.ui.table" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<ResponsivePopover id="subTaskAssignPopOver" contentWidth="20%" class="sapUiContentPadding" title="Assign Task" placement="Bottom">
+		<beginButton>
+			<Button text="Confirm" id="confirmSubtask" width="50%" press="onConfirmAssigneeSubtask"/>
+		</beginButton>
+		<content>
+			<!--<List id="list" items="{userAssigneeModel>/}">-->
+			<!--	<StandardListItem title="{userAssigneeModel>User}" type="Active" iconDensityAware="false" iconInset="false"/>-->
+			<!--</List>-->
+			<ui:Table id="subTaskAssignTable" selectionMode="None" ariaLabelledBy="title" rows="{ path: 'userAssigneeModel>/' }" visibleRowCount="3">
+				<ui:columns>
+					<ui:Column hAlign="Left" width="40%">
+						<Text text="User"/>
+						<ui:template>
+							<Text text="{userAssigneeModel>User}"></Text>
+						</ui:template>
+					</ui:Column>
+					<ui:Column hAlign="Left" width="20%">
+						<Text text="Effort"/>
+						<ui:template>
+							<Text text="{userAssigneeModel>Effort}"></Text>
+						</ui:template>
+					</ui:Column>
+					<ui:Column hAlign="Left" width="40%">
+						<Text text="Task"/>
+						<ui:template>
+							<Input placeholder="Task to be assigned"></Input>
+						</ui:template>
+					</ui:Column>
+				</ui:columns>
+			</ui:Table>
+		</content>
+	</ResponsivePopover>
+</core:FragmentDefinition>

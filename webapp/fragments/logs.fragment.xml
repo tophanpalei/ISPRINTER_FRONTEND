@@ -1,0 +1,75 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<TableSelectDialog
+		id="jiraSyncLogs"
+		noDataText="No Error Found"
+		title="Jira Sync Logs"
+		cancel=".onDialogClose"
+		items="{ path: 'JiraSyncLogsModel>/' }">
+		<ColumnListItem>
+			<cells>
+				<!-- <ObjectIdentifier title="{JiraSyncLogsModel>summary}" /> -->
+				<Text text="{JiraSyncLogsModel>jiraItem}" wrapping="true"/>
+				<Text text="{= ${JiraSyncLogsModel>statusCode}===0 ? 500: {JiraSyncLogsModel>statusCode} }" />
+				<!-- <Text text="{JiraSyncLogsModel>status}" /> -->
+				<Text text="{JiraSyncLogsModel>time}" />
+				<Text text="{= ${JiraSyncLogsModel>statusCode}===0 ? 'Internal Server Error': 'Jira Error'}"/>
+
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="25%">
+				<header>
+					<Text text="Backlog Item" />
+				</header>
+			</Column>
+			<Column width="10%">
+				<header>
+					<Text text="status code" />
+				</header>
+			</Column>
+			<Column width="17%">
+				<header>
+					<Text text="Time" />
+				</header>
+			</Column>
+			<Column
+				width="42%">
+				<header>
+					<Text text="Error Message" />
+				</header>
+			</Column>
+		</columns>
+	</TableSelectDialog>
+
+</core:FragmentDefinition>
+
+
+
+<!-- <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns="sap.m">
+	<Dialog id="enterOTP" title="Enter OTP">
+		<f:Form>
+			<f:layout>
+				<f:ResponsiveGridLayout adjustLabelSpan="false" columnsL="1" columnsM="1" columnsXL="2" emptySpanL="4" emptySpanM="0" emptySpanS="0"
+					emptySpanXL="0" lableSpanL="3" lableSpanM="4" lableSpanS="12" lableSpanXL="4" singleContainerFullSize="false"></f:ResponsiveGridLayout>
+			</f:layout>
+			<f:formContainers>
+				<f:FormContainer>
+					<f:formElements>
+						<f:FormElement>
+							<f:fields>
+								<Input editable="false" id="timer" value=""/>
+								<Input placeholder="Enter OTP" value="" width="auto"/>
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+			</f:formContainers>
+		</f:Form>
+		<buttons>
+			<Button id="onSub" press="onSubmit" text="Submit"/>
+			<Button press="onResend" text="Resend OTP"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition> -->

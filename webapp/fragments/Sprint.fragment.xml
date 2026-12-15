@@ -1,0 +1,6 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:u="sap.ui.unified" xmlns="sap.m">
+    <Popover title="Takt Date" class="sapUiResponsivePadding--header sapUiResponsivePadding--footer" placement="Bottom">
+        <u:Calendar id="calendar" select="handleCalendarSelect" intervalSelection="true"
+                    weekNumberSelect="handleWeekNumberSelect"/>
+    </Popover>
+</core:FragmentDefinition>

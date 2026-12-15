@@ -1,0 +1,57 @@
+<core:View controllerName="Capacity-Planning.Capacity_Planning_App.controller.releaseView" xmlns="sap.m" xmlns:core="sap.ui.core"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:tnt="sap.tnt" xmlns:layout="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:c="sap.suite.ui.commons" xmlns:ui="sap.ui.table"
+	xmlns:mc="sap.suite.ui.microchart" xmlns:f="sap.f" xmlns:w="sap.ui.integration.widgets" xmlns:form="sap.ui.layout.form" displayBlock="true">
+	<!--<Dialog id="idReleaseCard" title='Release View' contentHeight="100%" contentWidth="100%">-->
+	<!--<page>-->
+	<tnt:ToolPage id="releaseViewPageId">
+		<tnt:mainContents>
+						<form:Form id="idReleaseform" editable="true">
+							<form:layout>
+								<form:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4"
+									emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+							</form:layout>
+							<form:formContainers>
+								<form:FormContainer>
+									<form:formElements>
+										<form:FormElement label="Team Name">
+											<form:fields>
+												<Select id="teamNameId" forceSelection="false" items="{ path: 'DTTeamsModel>/Details' , sorter: { path: 'Details', descending : 'true' } }" change="onChangeValue">
+													<core:Item key="{DTTeamsModel>team}" text="{DTTeamsModel>team}"/>
+												</Select>
+											</form:fields>
+										</form:FormElement>
+										<form:FormElement label="Release Version">
+											<form:fields>
+												<Select id="versionId" forceSelection="false" items="{ path: 'FixModel>/' , sorter: { path: 'name', descending : 'true' } }" change="onChangeValue">
+													<core:Item key="{FixModel>id}" text="{FixModel>name}"/>
+												</Select>
+											</form:fields>
+										</form:FormElement>
+										<!--	<form:FormElement label="Team Name">-->
+										<!--	<form:fields>-->
+										<!--		<Button text="Submit" press="toGetReleaseDetails"></Button>-->
+										<!--		</Select>-->
+										<!--	</form:fields>-->
+										<!--</form:FormElement>-->
+									</form:formElements>
+								</form:FormContainer>
+							</form:formContainers>
+						</form:Form>
+						<ScrollContainer id="releaseEpicsPage" height="100%" width="100%" vertical="true" focusable="true">
+						<Panel id="idPanel" width="auto" class="sapUiResponsiveMargin">
+							<headerToolbar>
+								<OverflowToolbar>
+									<Title text="Epic details"/>
+								</OverflowToolbar>
+							</headerToolbar>
+						</Panel>
+						</ScrollContainer>
+						</tnt:mainContents>
+	</tnt:ToolPage>
+	<!--<endButton>-->
+	<!--	<Button text="Close" press="onReleaseChartCancelButton"/>-->
+	<!--</endButton>-->
+	<!--</Dialog>-->
+	<!--</page>-->
+</core:View>

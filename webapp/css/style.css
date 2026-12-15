@@ -1,0 +1,106 @@
+/* Enter your custom styles here */
+.sapUiVlt.sapUiContentPadding>.sapuiVltCell:not(:last-child){
+	padding-bottom: 0;
+}
+
+.sapTntToolPageWithHeader .sapTntToolPageContentWrapper {
+    max-height: calc(100% - 1.75rem) ;
+}
+
+
+/* Enter your custom styles here */
+
+.sapUiTableTr {
+    height: 51px!important;
+}
+
+.sapSuiteIBC {
+    height: 116px!important;
+    width: 100%;
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#container-VRJIRA---Home--page-title-inner {
+    font-weight: bolder;
+    font-size: 23px;
+}
+
+#container-VRJIRA---Home--idSprintForm {
+    padding-top: 1rem;
+}
+
+#container-VRJIRA---Home--idSprintProjectname-bdi {
+    font-size: 14px;
+}
+
+#container-VRJIRA---Home--idSprintNameLabel {
+    text-align: left;
+    font-size: 14px;
+}
+#container-VRJIRA---Home--idActiveSprintName-bdi {
+	font-size: 14px;
+}
+
+.bgcolor {
+    backgroound-color: black;
+}
+
+.sapDemokitSuiteChartContainerFixFlex {
+    position: absolute;
+}
+
+path {
+  stroke: #fff;
+  fill-rule: evenodd;
+}
+
+text {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+rect.background {
+  fill: white;
+}
+
+.axis {
+  shape-rendering: crispEdges;
+}
+
+.axis path,
+.axis line {
+  fill: none;
+  stroke: #000;
+}
+#UIComp_0 > svg > g.v-m-main > g.v-m-datapoints > g.v-plot-datapoints > g > g:nth-child(2) > g.v-lines-group > path{
+    stroke: #000000!important;
+}
+.sapMObjectNumberTextRelease {
+    font-size: 2.5rem!important;
+    line-height: 2rem;
+}
+.sapMObjectNumberTextReleaseHours {
+    font-size: 1.5rem!important;
+    line-height: 2rem;
+}
+.sapFCard .sapFCardHeader .sapFCardHeaderText .sapFCardTitle {
+    min-width: 0;
+    display: block;
+    font-family: "72","72full",Arial,Helvetica,sans-serif;
+    font-size: 1rem;
+    font-weight: normal;
+    color: #0a6ed1;
+    min-height: 1rem;
+    position: relative;
+    white-space: normal;
+    word-wrap: break-word;
+    text-align: left;
+}
+.sapMObjectNumberText {
+    display: initial!important; 
+}
+.sapMObjectNumberUnit {
+     display: initial!important; 
+}

@@ -1,0 +1,15 @@
+<ActionSheet id="actionSheetstatus" xmlns="sap.m" xmlns:core="sap.ui.core" core:require="{ MessageToast: 'sap/m/MessageToast' }"
+	title="Choose Your Action" showCancelButton="true" 	placement="Bottom">
+	<Button text="Open" press="onPressStatusItem" visible="true"/>
+	<Button text="Goto Progress" press="onPressStatusItem" visible="true"/>
+	<Button text="Ready for Review" press="onPressStatusItem" visible="true"/>
+	<Button text="Ready for Test" press="onPressStatusItem" visible="true"/>
+	<Button text="Review not OK" press="onPressStatusItem" visible="true"/>
+	<Button text="Test not OK" press="onPressStatusItem" visible="true"/>
+	<Button text="Validate" press="onPressStatusItem" visible="true"/>
+	<Button text="Drop" press="onPressStatusItem" visible="true"/>
+	<Button text="Block" press="onPressStatusItem" visible="true"/>
+	<Button text="Done" press="onPressStatusItem" visible="true"/>
+	<Button text="Reopen" press="onPressStatusItem" visible="true"/>
+	<Button text="Discard" press="onPressStatusItem" visible="true"/>
+</ActionSheet>

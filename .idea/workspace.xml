@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="66b3b10e-4816-4855-beea-48d680b43387" name="Default Changelist" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ProjectId" id="1rC1ntjXx7A5TDA40YfzMzv8Lrr" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="TERMINAL_CUSTOM_COMMANDS_GOT_IT" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/webapp/model" />
+    <property name="nodejs_package_manager_path" value="npm" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\I518747\Desktop\Capacity_Planning_app\webapp\model" />
+      <recent name="C:\Users\I518747\Desktop\Capacity_Planning_app\webapp\fragments" />
+      <recent name="C:\Users\I518747\Desktop\Capacity_Planning_app" />
+    </key>
+  </component>
+  <component name="RunManager" selected="npm.Run Project">
+    <configuration name="index.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63343/Capacity_Planning_app/webapp/index.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <configuration name="Run Project" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="local" type="js.build_tools.npm" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="local" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="JavaScript Debug.index.html" />
+      <item itemvalue="npm.Run Project" />
+      <item itemvalue="npm.local" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JavaScript Debug.index.html" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="66b3b10e-4816-4855-beea-48d680b43387" name="Default Changelist" comment="" />
+      <created>1618465427718</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1618465427718</updated>
+      <workItem from="1618465429342" duration="47959000" />
+      <workItem from="1619176212259" duration="45951000" />
+      <workItem from="1620020108693" duration="710000" />
+      <workItem from="1620625113189" duration="26163000" />
+      <workItem from="1620795290025" duration="13466000" />
+      <workItem from="1620828316065" duration="22205000" />
+      <workItem from="1621153870987" duration="35027000" />
+      <workItem from="1621394872400" duration="54485000" />
+      <workItem from="1621845699390" duration="21412000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="2" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="96" y="16" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1618474169715">
+      <screen x="0" y="0" width="1280" height="720" />
+    </state>
+    <state x="96" y="16" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1280.720@0.0.1280.720" timestamp="1618474169715" />
+    <state x="421" y="116" key="FileChooserDialogImpl" timestamp="1618466282257">
+      <screen x="0" y="0" width="1280" height="720" />
+    </state>
+    <state x="421" y="116" key="FileChooserDialogImpl/0.0.1280.720@0.0.1280.720" timestamp="1618466282257" />
+    <state width="1899" height="38" key="GridCell.Tab.0.bottom" timestamp="1622086691320">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1259" height="38" key="GridCell.Tab.0.bottom/0.0.1280.720/1920.0.1920.1080@0.0.1280.720" timestamp="1622007307939" />
+    <state width="936" height="2" key="GridCell.Tab.0.bottom/0.0.1280.720/1920.0.1920.1080@1920.0.1920.1080" timestamp="1621438151260" />
+    <state width="903" height="159" key="GridCell.Tab.0.bottom/0.0.1280.720@0.0.1280.720" timestamp="1620818818295" />
+    <state width="1899" height="38" key="GridCell.Tab.0.bottom/0.0.1920.1080@0.0.1920.1080" timestamp="1622086691320" />
+    <state width="1899" height="38" key="GridCell.Tab.0.center" timestamp="1622086691320">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1259" height="38" key="GridCell.Tab.0.center/0.0.1280.720/1920.0.1920.1080@0.0.1280.720" timestamp="1622007307938" />
+    <state width="936" height="2" key="GridCell.Tab.0.center/0.0.1280.720/1920.0.1920.1080@1920.0.1920.1080" timestamp="1621438151258" />
+    <state width="903" height="159" key="GridCell.Tab.0.center/0.0.1280.720@0.0.1280.720" timestamp="1620818818295" />
+    <state width="1899" height="38" key="GridCell.Tab.0.center/0.0.1920.1080@0.0.1920.1080" timestamp="1622086691320" />
+    <state width="1899" height="38" key="GridCell.Tab.0.left" timestamp="1622086691319">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1259" height="38" key="GridCell.Tab.0.left/0.0.1280.720/1920.0.1920.1080@0.0.1280.720" timestamp="1622007307937" />
+    <state width="936" height="2" key="GridCell.Tab.0.left/0.0.1280.720/1920.0.1920.1080@1920.0.1920.1080" timestamp="1621438151256" />
+    <state width="903" height="159" key="GridCell.Tab.0.left/0.0.1280.720@0.0.1280.720" timestamp="1620818818294" />
+    <state width="1899" height="38" key="GridCell.Tab.0.left/0.0.1920.1080@0.0.1920.1080" timestamp="1622086691319" />
+    <state width="1899" height="38" key="GridCell.Tab.0.right" timestamp="1622086691320">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state width="1259" height="38" key="GridCell.Tab.0.right/0.0.1280.720/1920.0.1920.1080@0.0.1280.720" timestamp="1622007307938" />
+    <state width="936" height="2" key="GridCell.Tab.0.right/0.0.1280.720/1920.0.1920.1080@1920.0.1920.1080" timestamp="1621438151258" />
+    <state width="903" height="159" key="GridCell.Tab.0.right/0.0.1280.720@0.0.1280.720" timestamp="1620818818295" />
+    <state width="1899" height="38" key="GridCell.Tab.0.right/0.0.1920.1080@0.0.1920.1080" timestamp="1622086691320" />
+    <state x="450" y="108" width="588" height="534" key="find.popup" timestamp="1621505709532">
+      <screen x="0" y="0" width="1280" height="720" />
+    </state>
+    <state x="450" y="108" width="588" height="534" key="find.popup/0.0.1280.720/1920.0.1920.1080@0.0.1280.720" timestamp="1621505709532" />
+    <state x="2959" y="171" width="881" height="801" key="find.popup/0.0.1280.720/1920.0.1920.1080@1920.0.1920.1080" timestamp="1621505454932" />
+    <state x="347" y="93" width="587" height="534" key="find.popup/0.0.1280.720@0.0.1280.720" timestamp="1618469757668" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/webapp/controller/Home.controller.js</url>
+          <line>53</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/webapp/controller/Home.controller.js</url>
+          <line>388</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

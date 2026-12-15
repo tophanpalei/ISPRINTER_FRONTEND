@@ -1,0 +1,108 @@
+<core:FragmentDefinition
+        xmlns:l="sap.ui.layout"
+        xmlns:core="sap.ui.core"
+		xmlns:f="sap.ui.layout.form"
+        xmlns="sap.m">
+    <Dialog id="createItemDialog" title="Create Item" contentWidth="85%">
+    <buttons>
+        <Button id="addnewItem" text="Create" type="Emphasized" enabled="true" press="handleCreateItemButton"/>
+        <Button id="clearItem" text="Clear" type="Transparent" enabled="true" press="handleCreateItemClearButton"/>
+        <Button text="Cancel" press="handleCreateItemCancelButton"/>
+        </buttons>
+        <!-- <l:VerticalLayout
+                class="sapUiContentPadding"
+                width="100%"> -->
+    <VBox class="sapUiSmallMargin">
+		<f:SimpleForm id="SimpleFormChange480_12120"
+			editable="true"
+			layout="ColumnLayout"
+			labelSpanXL="4"
+			labelSpanL="4"
+			labelSpanM="12"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="0"
+			emptySpanL="0"
+			emptySpanM="0"
+			emptySpanS="0"
+			columnsXL="2"
+			columnsL="2"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content>
+				<!--<core:Title text="Office" />-->
+            <Label text="Default Item " required="false" />
+            <!--<HBox>-->
+            <Switch id="isDefaultItem" state="false" customTextOn="Yes" customTextOff="No">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+			</Switch>
+            <!--</HBox>-->
+            <Label text="Component " labelFor="selectComponent" required="false" />
+            <Select id="selectComp"
+                    items="{ path: 'SummaryModel>/Details' }"
+                    width="300px">
+                <core:ListItem id="summaryId" text="{SummaryModel>}"/>
+            </Select>
+            <Label text="Epic Link " labelFor="selectepic" required="true"/>
+            <!--<Select id="selectEpic"-->
+            <!--        items="{ path: 'EpicModel>/Details' }"-->
+            <!--        selectedKey="null"-->
+            <!--        width="300px">-->
+            <!--    <core:ListItem id="epicId" text="{EpicModel>epicName}" key="{EpicModel>epicId}"/>-->
+            <!--</Select>-->
+            <ComboBox id="selectEpic"
+                    items="{ path: 'EpicModel>/Details' }"
+                    selectedKey="null"
+                    width="300px">
+                <core:ListItem id="epicId" text="{EpicModel>epicName}" key="{EpicModel>epicId}"/>
+            </ComboBox>
+            <Label text="Summary " labelFor="inputTitle" required="true"/>
+            <Input id="inputTitle" value="" width="300px"/>
+            <Label text="Labels " labelFor="multiInputId" required="false"/>
+            <MultiInput id="multiInputId" showValueHelp="false" width="300px"/>
+            <Label text="Priority " labelFor="issueType" required="true"/>
+            <Select id="issueType"
+                    items="{ path: 'PriorityModel>/Details' }"
+                    width="300px">
+                <core:ListItem id="issuesId" text="{PriorityModel>Priority}"/>
+            </Select>
+            <!--<core:Title text="Online" />-->
+            <Label text="Definition of Ready " labelFor="dor" required="false"/>
+            <MultiComboBox id="dor"
+                    items="{ path: 'DorModel>/Details' }"
+                    width="300px"
+                    selectionChange="onSelctingDor">
+                <core:ListItem id="dorId" key="{DorModel>Dor}" text="{DorModel>Dor}"/>
+            </MultiComboBox>
+            <Label text="Definition of Done " labelFor="dod" required="false"/>
+            <MultiComboBox id="dod"
+                    items="{ path: 'DodModel>/Details' }"
+                    width="300px"
+                    selectionChange="onSelctingDod">
+                <core:ListItem id="dodId" key="{DodModel>Dod}" text="{DodModel>Dod}"/>
+            </MultiComboBox>
+            <Label text="Version/Delivery " labelFor="inputVersion" required="false"/>
+            <ComboBox id="inputVersion"
+                    items="{ path: 'VersionModel>/Details' }"
+                    width="300px">
+                	<core:Item id="verid" key="{VersionModel>key}" text="{VersionModel>name}"/>
+            </ComboBox>
+            <Label text="Planned Effort " labelFor="timeEstimation" required="false"/>
+            <Input id="timeEstimation" type="Number" width="300px" />
+            <Label text="Assignee " labelFor="selectAssignee" required="false"/>
+            <ComboBox id="selectAssignee"
+                    items="{ path: 'UserModel>/results' }"
+                    width="300px">
+                <core:ListItem id="userId" key="{UserModel>Inumber}" text="{UserModel>name} {UserModel>LastName}"/>
+            </ComboBox>
+            <Label text="Description " labelFor="inputDescription" required="false"/>
+            <!--<Input id="inputDescription" width="300px" />-->
+            <TextArea id="inputDescription" placeholder="Description" width="300px"/>
+            </f:content>
+		</f:SimpleForm>
+	</VBox>
+        <!-- </l:VerticalLayout> -->
+    </Dialog>
+</core:FragmentDefinition>

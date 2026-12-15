@@ -1,0 +1,122 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="Capacity-Planning.Capacity_Planning_App.controller.UserUpload"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:u="sap.ui.unified">
+	<App>
+		<pages>
+			<Page title="User Upload">
+				<content>
+					<VBox class="sapUiSmallMargin">
+						<Label text="I want to add" design="Bold"/>
+						<RadioButton groupName="GroupA" text="Single User (for others)" select="onSelectSingle" selected="true"/>
+						<RadioButton groupName="GroupA" text="Single User (for me)" select="onSelectSingleforme"/>
+						<RadioButton groupName="GroupA" text="Multiple Users" select="onSelectMulti"/>
+					</VBox>
+					<Panel id="idSingleUser" width="auto" class="sapUiResponsiveMargin">
+						<headerToolbar>
+							<OverflowToolbar>
+								<Title text="Add Single User"/>
+								<ToolbarSpacer/>
+								<Button text="Save" type="Emphasized" press="onPressSaveUser"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<content>
+							<VBox class="sapUiSmallMargin">
+								<f:Form id="idsingleForm" editable="true">
+									<f:layout>
+										<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+											emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+									</f:layout>
+									<f:formContainers>
+										<f:FormContainer>
+											<f:formElements>
+												<f:FormElement label="I-Number">
+													<f:fields>
+														<Input value="{MainData>/inumber}"/>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="Scrum team">
+													<f:fields>
+														<Input value="{MainData>/scrum}"/>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="First name">
+													<f:fields>
+														<Input value="{MainData>/fname}"/>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="Last name">
+													<f:fields>
+														<Input value="{MainData>/lname}"/>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="Email">
+													<f:fields>
+														<Input value="{MainData>/email}"/>
+													</f:fields>
+												</f:FormElement>
+												<!--	<f:FormElement>
+													<f:fields>
+														<Button text="Save" type="Emphasized">
+															<layoutData>
+																<l:GridData span="XL2 L2 M2 S4"/>
+															</layoutData>
+														</Button>
+													</f:fields>
+												</f:FormElement>-->
+											</f:formElements>
+										</f:FormContainer>
+									</f:formContainers>
+								</f:Form>
+							</VBox>
+						</content>
+					</Panel>
+					<Panel id="idSingleUserforme" width="auto" class="sapUiResponsiveMargin">
+						<headerToolbar>
+							<OverflowToolbar>
+								<Title text="Add Single User"/>
+								<ToolbarSpacer/>
+								<Button text="Save" type="Emphasized" press="onPressSaveUserforme"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<content>
+							<VBox class="sapUiSmallMargin">
+								<f:Form id="idsingleFormforme" editable="true">
+									<f:layout>
+										<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+											emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+									</f:layout>
+									<f:formContainers>
+										<f:FormContainer>
+											<f:formElements>
+												<f:FormElement label="Scrum team">
+													<f:fields>
+														<Input value="{MainData>/scrum}"/>
+													</f:fields>
+												</f:FormElement>
+											</f:formElements>
+										</f:FormContainer>
+									</f:formContainers>
+								</f:Form>
+							</VBox>
+						</content>
+					</Panel>
+					<Panel id="idMultiUser" width="auto" class="sapUiResponsiveMargin">
+						<headerToolbar>
+							<OverflowToolbar>
+								<Title text="Add Multiple User"/>
+								<ToolbarSpacer/>
+								<Button text="Download Template"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<content>
+							<VBox class="sapUiSmallMargin">
+								<u:FileUploader id="fileUploader" name="myFileUpload" uploadUrl="upload/" tooltip="Upload your file to the local server"
+									uploadComplete="handleUploadComplete"/>
+								<Button text="Upload File" press="handleUploadPress"/>
+							</VBox>
+						</content>
+					</Panel>
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

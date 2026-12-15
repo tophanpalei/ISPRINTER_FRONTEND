@@ -1,0 +1,91 @@
+<c:FragmentDefinition xmlns="sap.ui.table" xmlns:dnd="sap.ui.core.dnd" xmlns:mvc="sap.ui.core.mvc" xmlns:c="sap.ui.core" xmlns:m="sap.m"
+	xmlns:l="sap.ui.layout">
+	<m:Dialog id="teamDetailsDialog" title="Team Cofiguration">
+		<l:VerticalLayout class="sapUiContentPadding">
+			<l:HorizontalLayout class="sapUiSmallPadding">
+				<l:VerticalLayout class="sapUiContentPadding">
+					<m:Text text="Scrum Master ID" class="sapUiLargeMarginBegin sapTextInputContentPadding"/>
+					<m:Input placeholder="Scrum Master Email ID" value="{TeamDetailsModel>/scrumMaster}" class="sapUiLargeMarginBegin"/>
+				</l:VerticalLayout>
+				<l:VerticalLayout class="sapUiContentPadding">
+					<m:Text text="Product Owner ID" class="sapUiLargeMarginBegin sapTextInputContentPadding"/>
+					<m:Input placeholder="Product Owner Email ID" value="{TeamDetailsModel>/productOwner}" class="sapUiLargeMarginBegin"/>
+				</l:VerticalLayout>
+				<!--<l:VerticalLayout class="sapUiContentPadding" >-->
+				<!--		<m:Text text="Manager ID" class="sapUiLargeMarginBegin sapTextInputContentPadding"/> -->
+				<!--		<m:Input placeholder="Manager Email ID" value="{TeamDetailsModel>/manager}" class="sapUiLargeMarginBegin" />-->
+				<!--</l:VerticalLayout>-->
+				<l:VerticalLayout class="sapUiContentPadding">
+					<m:Text text="Planning In " class="sapUiLargeMarginBegin sapTextInputContentPadding"/>
+					<m:Switch customTextOn="Hrs" customTextOff="Days" state="{TeamDetailsModel>/isPlanninginHours}" change="onChangeplanningConfiguration"
+						class="sapUiLargeMarginBegin"/>
+					<!--<m:Input placeholder="Manager Email ID" value="{TeamDetailsModel>/manager}" />-->
+				</l:VerticalLayout>
+			</l:HorizontalLayout>
+			<Table id="teamDetailsTable" ariaLabelledBy="title" rows="{ path: 'jiraItemModel>/details' }" visibleRowCount="6">
+				<!--<extension>-->
+				<!--	<m:OverflowToolbar class="sapMTBHeader-CTX">-->
+				<!--		<m:Title text="Users ({= ${TeamDetailsModel>/users}.length })"/>-->
+				<!--		<m:ToolbarSpacer/>-->
+				<!--		<m:Button icon="sap-icon://add" press=".onAddUserPress" type="Transparent"/>-->
+				<!--	</m:OverflowToolbar>-->
+				<!--</extension>-->
+				<columns>
+					<Column hAlign="Left" sortProperty="name" filterProperty="name">
+						<m:Text text="Name"/>
+						<template>
+							<m:Text id="itemName" text="{jiraItemModel>name}"></Text>
+						</template>
+					</Column >
+					<Column hAlign="Left" width="25%" sortProperty="assignee" filterProperty="assignee">
+						<m:Text text="assignee"/>
+						<template>
+							<m:Text id="itemAssignee" text="{jiraItemModel>assignee}"></Text>
+						</template>
+					</Column>
+					<Column width="13%" hAlign="Center">
+						<m:Text text="Role"/>
+						<template>
+							<m:Switch state="{jiraItemModel>role}" enabled="true" customTextOn="Admin" customTextOff="User">
+								<m:layoutData>
+									<m:FlexItemData growFactor="1"/>
+								</m:layoutData>
+							</m:Switch>
+						</template>
+					</Column>
+					<Column width="13%" hAlign="Center">
+						<m:Text text="Productive"/>
+						<template>
+							<m:Switch state="{TeamDetailsModel>isProductive}" enabled="true" customTextOn="Yes" customTextOff="No">
+								<m:layoutData>
+									<m:FlexItemData growFactor="1"/>
+								</m:layoutData>
+							</m:Switch>
+						</template>
+					</Column>
+					<Column width="16%" hAlign="Center">
+						<m:Text text="Productive Capacity %"/>
+						<template>
+							<!--<m:Slider min="0" max="100" enableTickmarks="true" value="{TeamDetailsModel>reservedCapacity}" step="10"-->
+							<!--	enabled="{TeamDetailsModel>isProductive}" showAdvancedTooltip="true" class="sapUiSmallMarginBottom" width="100%">-->
+							<!--	<m:ResponsiveScale tickmarksBetweenLabels="1"/>-->
+							<!--</m:Slider>-->
+							<m:Input value="{TeamDetailsModel>reservedCapacity}" enabled="{TeamDetailsModel>isProductive}"/>
+						</template>
+					</Column>
+					<Column width="15%" hAlign="Center">
+						<m:Text text="Remove"/>
+						<template>
+							<m:Button type="Transparent" enabled="true" id="userRemove" tooltip="Delete User" icon="sap-icon://delete" press="ondeleteUserPress"/>
+						</template>
+					</Column>
+				</columns>
+			</Table>
+			<m:OverflowToolbar>
+				<m:ToolbarSpacer/>
+				<m:Button text="Save" id="confirmTeamDetails" width="6rem" type="Emphasized" press="SaveTeamConfiguration"/>
+				<m:Button text="Cancel" id="cancelTeamDetails" width="6rem" type="Transparent" press="CancelTeamConfiguraion"/>
+			</m:OverflowToolbar>
+		</l:VerticalLayout>
+	</m:Dialog>
+</c:FragmentDefinition>

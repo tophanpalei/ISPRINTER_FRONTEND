@@ -1,0 +1,33 @@
+{
+    "env": {
+        "browser": true,
+        "node": false,
+        "es2021": true
+    },
+    "extends": "eslint:recommended",
+    "globals": {
+        "$": true,
+        "define": true,
+        "jQuery": true,
+        "require": true,
+        "sap": true
+      },
+    "parserOptions": {
+        "ecmaVersion": 12
+    },
+    "rules": {
+        "indent": [
+            "warn",
+            2,
+            {
+              "SwitchCase": 1
+            }
+          ],
+          "key-spacing": ["error", { "beforeColon": false }],
+          "semi": [
+            "error",
+            "always"
+          ],
+          "no-useless-concat": "error"
+    }
+}

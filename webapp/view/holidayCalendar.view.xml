@@ -1,0 +1,28 @@
+<core:View controllerName="Capacity-Planning.Capacity_Planning_App.controller.holidayCalendar" xmlns:t="sap.ui.table" xmlns="sap.m"
+	xmlns:unified="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:tnt="sap.tnt" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:c="sap.suite.ui.commons" xmlns:ui="sap.ui.table" xmlns:mc="sap.suite.ui.microchart" xmlns:f="sap.f"
+	xmlns:w="sap.ui.integration.widgets" xmlns:form="sap.ui.layout.form" displayBlock="true">
+	<tnt:ToolPage id="userRolesPageId">
+		<tnt:mainContents>
+			<ScrollContainer id="holidayCalendarPageId" height="100%" width="100%" vertical="true" focusable="true">
+				<VBox class="sapUiSmallMargin">
+					<PlanningCalendar id="PC1" startDate="{path: '/startDate'}" rows="{path: '/results'}" appointmentsVisualization="Filled"
+						appointmentSelect="handleAppointmentSelect" stickyHeader="true" showEmptyIntervalHeaders="false" showWeekNumbers="true"
+						intervalSelect="handleIntervalSelect">
+						<toolbarContent>
+							<Button id="addButton" text="Create" press="setAppointment" visible="false" tooltip="Add"/>
+						</toolbarContent>
+						<rows>
+							<PlanningCalendarRow title="{name}" appointments="{path : 'appointments', templateShareable: false}">
+								<appointments>
+									<unified:CalendarAppointment startDate="{startDate}" endDate="{endDate}" title="{remark}" type="{type}"></unified:CalendarAppointment>
+								</appointments>
+							</PlanningCalendarRow>
+						</rows>
+					</PlanningCalendar>
+				</VBox>
+			</ScrollContainer>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+</core:View>

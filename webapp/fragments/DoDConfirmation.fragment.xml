@@ -1,0 +1,26 @@
+
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form">
+	<Dialog id="dodsDialogId" title="Defination of Done Confirmation" contentWidth="200px">
+		<beginButton>
+			<Button id="dodConfirmId" text="Confirm" type="Emphasized" enabled ="true" press="onPressConfirmDoD"/>
+		</beginButton>
+		<endButton>
+			<Button id="dodConfirmCancel" text="Cancel" enabled ="true" type="Transparent" press="onPresscloseConfirmDoD"/>
+		</endButton>
+		<content>
+		<VBox id="dodVoxId" >
+			<CheckBox id="dod1Id" text="Extended Program Check" selected="false" select="onSelectDoDConfirmation"/>
+			<CheckBox id="dod2Id" text="SQL trace for performance improvements" selected="false"
+				select="onSelectDoDConfirmation"/>
+			<CheckBox id="dod3Id" text="Run time analysis" selected="false" select="onSelectDoDConfirmation"/>
+			<CheckBox id="dod4Id" text="Unit Testing" selected="false" select="onSelectDoDConfirmation"/>
+			<CheckBox id="dod5Id" text="Peer testing" selected="false"
+				select="onSelectDoDConfirmation"/>
+			<CheckBox id="dod6Id" text="Code review" selected="false" select="onSelectDoDConfirmation"/>
+			<CheckBox id="dod7Id" text="SLIN_SEC - Security Checks" selected="false" select="onSelectDoDConfirmation"/>
+			<CheckBox id="dod8Id" text="Test case along with review" selected="false" select="onSelectDoDConfirmation"/>
+		</VBox>
+		</content>
+		
+	</Dialog>
+</core:FragmentDefinition>

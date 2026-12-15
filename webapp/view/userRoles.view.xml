@@ -1,0 +1,106 @@
+<core:View controllerName="Capacity-Planning.Capacity_Planning_App.controller.userRoles" xmlns="sap.ui.table" xmlns:m="sap.m"
+	xmlns:core="sap.ui.core" xmlns:tnt="sap.tnt" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:c="sap.suite.ui.commons" xmlns:ui="sap.ui.table"
+	xmlns:mc="sap.suite.ui.microchart" xmlns:f="sap.f" xmlns:w="sap.ui.integration.widgets" xmlns:form="sap.ui.layout.form" displayBlock="true">
+	<!--<Dialog id="idReleaseCard" title='Release View' contentHeight="100%" contentWidth="100%">-->
+	<!--<page>-->
+	<tnt:ToolPage id="userRolesPageId">
+		<tnt:mainContents>
+			<l:VerticalLayout class="sapUiContentPadding">
+				<l:HorizontalLayout class="sapUiSmallPadding">
+					<l:VerticalLayout class="sapUiContentPadding">
+						<m:Text text="Scrum Master ID" class="sapUiLargeMarginBegin sapTextInputContentPadding"/>
+						<m:Input placeholder="Scrum Master Email ID" value="{TeamDetailsModel>/scrumMaster}" class="sapUiLargeMarginBegin"/>
+					</l:VerticalLayout>
+					<l:VerticalLayout class="sapUiContentPadding">
+						<m:Text text="Product Owner ID" class="sapUiLargeMarginBegin sapTextInputContentPadding"/>
+						<m:Input placeholder="Product Owner Email ID" value="{TeamDetailsModel>/productOwner}" class="sapUiLargeMarginBegin"/>
+					</l:VerticalLayout>
+					<!--<l:VerticalLayout class="sapUiContentPadding" >-->
+					<!--		<m:Text text="Manager ID" class="sapUiLargeMarginBegin sapTextInputContentPadding"/> -->
+					<!--		<m:Input placeholder="Manager Email ID" value="{TeamDetailsModel>/manager}" class="sapUiLargeMarginBegin" />-->
+					<!--</l:VerticalLayout>-->
+					<l:VerticalLayout class="sapUiContentPadding">
+						<m:Text text="Planning In " class="sapUiLargeMarginBegin sapTextInputContentPadding"/>
+						<m:Switch customTextOn="Hrs" customTextOff="Days" state="{TeamDetailsModel>/isPlanninginHours}" change="onChangeplanningConfiguration"
+							class="sapUiLargeMarginBegin"/>
+						<!--<m:Input placeholder="Manager Email ID" value="{TeamDetailsModel>/manager}" />-->
+					</l:VerticalLayout>
+				</l:HorizontalLayout>
+				<Table id="teamDetailsTable" ariaLabelledBy="title" selectionMode="None" rows="{ path: 'TeamDetailsModel>/users' }" visibleRowCount="6">
+					<extension>
+						<m:OverflowToolbar class="sapMTBHeader-CTX">
+							<m:Title text="Users ({= ${TeamDetailsModel>/users}.length })"/>
+							<m:ToolbarSpacer/>
+							<m:Button icon="sap-icon://add" press=".onAddUserPress" type="Transparent"/>
+						</m:OverflowToolbar>
+					</extension>
+					<columns>
+						<Column hAlign="Left" width="16%" sortProperty="name" filterProperty="name">
+							<m:Text text="Name"/>
+							<template>
+								<m:Text id="teamUserName" text="{TeamDetailsModel>name}"></m:Text>
+							</template>
+						</Column >
+						<Column hAlign="Left" width="26%" sortProperty="email" filterProperty="email">
+							<m:Text text="email"/>
+							<template>
+								<m:Text id="teamUserEmail" text="{TeamDetailsModel>email}"></m:Text>
+							</template>
+						</Column>
+						<Column width="14%" hAlign="Center">
+							<m:Text text="Role"/>
+							<template>
+								<m:Switch state="{TeamDetailsModel>role}" enabled="true" customTextOn="Admin" customTextOff="User">
+									<m:layoutData>
+										<m:FlexItemData growFactor="1"/>
+									</m:layoutData>
+								</m:Switch>
+							</template>
+						</Column>
+						<Column width="14%" hAlign="Center">
+							<m:Text text="Productive"/>
+							<template>
+								<m:Switch state="{TeamDetailsModel>isProductive}" enabled="true" customTextOn="Yes" customTextOff="No">
+									<m:layoutData>
+										<m:FlexItemData growFactor="1"/>
+									</m:layoutData>
+								</m:Switch>
+							</template>
+						</Column>
+						<Column width="13%" hAlign="Center">
+							<m:Text text="Productive Capacity %"/>
+							<template>
+								<!--<m:Slider min="0" max="100" enableTickmarks="true" value="{TeamDetailsModel>reservedCapacity}" step="10"-->
+								<!--	enabled="{TeamDetailsModel>isProductive}" showAdvancedTooltip="true" class="sapUiSmallMarginBottom" width="100%">-->
+								<!--	<m:ResponsiveScale tickmarksBetweenLabels="1"/>-->
+								<!--</m:Slider>-->
+								<m:Input value="{TeamDetailsModel>reservedCapacity}" enabled="{TeamDetailsModel>isProductive}"  />
+							</template>
+						</Column>
+						<Column width="15%" hAlign="Center">
+							<m:Text text="Remove"/>
+							<template>
+								<m:Button type="Transparent" enabled="true" id="userRemove" tooltip="Delete User" icon="sap-icon://delete" press="ondeleteUserPress"/>
+							</template>
+						</Column>
+					</columns>
+				</Table>
+				<m:OverflowToolbar>
+					<m:ToolbarSpacer/>
+					<m:Button text="Save" id="confirmTeamDetails" width="6rem" type="Emphasized" press="SaveTeamConfiguration"/>
+				</m:OverflowToolbar>
+			</l:VerticalLayout>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+	<!--				</m:content>-->
+	<!--			</m:Page>-->
+	<!--		</m:pages>-->
+	<!--	</m:App>-->
+	<!--</m:Shell>-->
+	<!--<endButton>-->
+	<!--	<Button text="Close" press="onReleaseChartCancelButton"/>-->
+	<!--</endButton>-->
+	<!--</Dialog>-->
+	<!--</page>-->
+</core:View>

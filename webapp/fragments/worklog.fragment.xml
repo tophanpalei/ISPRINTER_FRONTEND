@@ -1,0 +1,19 @@
+<ActionSheet id="actionSheetworklog" xmlns="sap.m" xmlns:core="sap.ui.core" core:require="{ MessageToast: 'sap/m/MessageToast' }"
+	title="Choose Your Action" showCancelButton="true" placement="Bottom">
+	<Button text="0.5" press="onPressWorklogItem"/>
+	<Button text="1" press="onPressWorklogItem"/>
+	<Button text="1.5" press="onPressWorklogItem"/>
+	<Button text="2" press="onPressWorklogItem"/>
+	<Button text="2.5" press="onPressWorklogItem"/>
+	<Button text="3" press="onPressWorklogItem"/>
+	<Button text="3.5" press="onPressWorklogItem"/>
+	<Button text="4" press="onPressWorklogItem"/>
+	<Button text="4.5" press="onPressWorklogItem"/>
+	<Button text="5" press="onPressWorklogItem"/>
+	<Button text="5.5" press="onPressWorklogItem"/>
+	<Button text="6" press="onPressWorklogItem"/>
+	<Button text="6.5" press="onPressWorklogItem"/>
+	<Button text="7" press="onPressWorklogItem"/>
+	<Button text="7.5" press="onPressWorklogItem"/>
+	<Button text="8" press="onPressWorklogItem"/>
+</ActionSheet>

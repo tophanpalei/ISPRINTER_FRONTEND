@@ -1,0 +1,54 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:tnt="sap.tnt" controllerName="Capacity-Planning.Capacity_Planning_App.controller.masterPage"
+	xmlns="sap.m" height="100%" class="side-navigation-demo">
+	<!--<Button text="Toggle Collapse/Expand" icon="sap-icon://menu2" press=".onCollapseExpandPress"/>-->
+	<tnt:ToolPage id="idapp">
+		<tnt:header>
+			<tnt:ToolHeader>
+				<Button id="sideNavigationToggleButton" icon="sap-icon://menu2" tooltip="Toggle Collapse" type="Transparent" press=".onSideNavButtonPress">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="NeverOverflow"/>
+					</layoutData>
+				</Button>
+				<Image src="model/iSprinterlogo.png" width="4rem"/>
+				<ToolbarSpacer/>
+				<Button icon="sap-icon://information" type="Transparent" tooltip="Shortcuts" press="onPressShortcuts"/>
+				<Button icon="sap-icon://person-placeholder" tooltip="Active User" type="Transparent" press="handleUserInfoButtonPress"/>
+			</tnt:ToolHeader>
+		</tnt:header>
+		<tnt:sideContent>
+			<tnt:SideNavigation id="sideNavigation" expanded="true" itemSelect=".onItemSelect">
+				<tnt:NavigationList items="{ path: 'side>/navigation', templateShareable: false }">
+					<tnt:NavigationListItem id="Nav_Item" text="{side>title}" icon="{side>icon}" expanded="{side>expanded}"
+						items="{ path: 'side>items', templateShareable: false }" visible="{side>visibility}" key="{side>key}">
+						<tnt:NavigationListItem expanded="false" text="{side>title}" key="{side>key}"></tnt:NavigationListItem>
+					</tnt:NavigationListItem>
+				</tnt:NavigationList>
+				<tnt:fixedItem>
+					<tnt:NavigationList items="{ path: 'side>/fixedNavigation', templateShareable: false }">
+						<tnt:NavigationListItem id="FixNav_list" text="{side>title}" icon="{side>icon}" key="{side>key}"></tnt:NavigationListItem>
+					</tnt:NavigationList>
+				</tnt:fixedItem>
+			</tnt:SideNavigation>
+		</tnt:sideContent>
+		<tnt:mainContents id="tntMainContentId">
+			<NavContainer id="pageContainer" initialPage="page2">
+				<App id="masterPage"/>
+				<!--<pages id="launchPadPageId">-->
+				<ScrollContainer id="page2" height="100%" width="100%" vertical="true" focusable="true">
+
+					<!--<Panel backgroundDesign="Transparent">-->
+					<!--	<FlexBox height="200%" direction="Column" alignItems="Center" justifyContent="Center">-->
+					<!--		<ObjectStatus class="sapMObjectStatusLarge" title="" text="Welcome to"/>-->
+					<!--		<Image src="model/iSprinterlogo.png" width="90%"/>-->
+					<!--	</FlexBox>-->
+					<!--</Panel>-->
+					
+					<!--<Image src="model/iSprinterlogo.png" width="100%" />-->
+				</ScrollContainer>
+				<!--</pages>-->
+				<!--</App>-->
+				<!--	<Text text="hello"></Text>-->
+			</NavContainer>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+</mvc:View>

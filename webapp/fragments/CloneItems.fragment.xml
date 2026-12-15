@@ -1,0 +1,54 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+
+	<TableSelectDialog
+		id="cloneItems"
+		noDataText="No Items Found"
+		title="Clone Item"
+		search=".onCloneItemSearch"
+		confirm=".onCloneConfirm"
+		cancel=".onDialogClose"
+		items="{ path: 'BacklogsModel>/items' }">
+		<ColumnListItem>
+			<cells>
+				<!-- <ObjectIdentifier title="{BacklogsModel>summary}" /> -->
+				<Link text="{BacklogsModel>summary}" target="_blank" wrapping="true" href="https://jira.tools.sap/browse/{BacklogsModel>key}"/>
+				<Text text="{BacklogsModel>priority}" />
+				<!-- <Text text="{BacklogsModel>remark}"/> -->
+				<!-- <Text text="{BacklogsModel>status}" /> -->
+				<Text text="{BacklogsModel>version}" />
+				<Text text="{BacklogsModel>epicName}" />
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="25%">
+				<header>
+					<Text text="Backlog Item" />
+				</header>
+			</Column>
+			<Column width="7%">
+				<header>
+					<Text text="Priority" />
+				</header>
+			</Column>
+			<!-- <Column
+				width="42%">
+				<header>
+					<Text text="Description" />
+				</header>
+			</Column> -->
+			<Column width="10%">
+				<header>
+					<Text text="Version/ Delivery" />
+				</header>
+			</Column>
+			<Column width="16%">
+				<header>
+					<Text text="Epic" />
+				</header>
+			</Column>
+		</columns>
+	</TableSelectDialog>
+
+</core:FragmentDefinition>

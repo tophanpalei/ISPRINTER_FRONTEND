@@ -1,0 +1,173 @@
+<mvc:View controllerName="Capacity-Planning.Capacity_Planning_App.controller.HelloJiraHome" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:l="sap.ui.layout" xmlns:tnt="sap.tnt" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table" xmlns:core="sap.ui.core"
+	xmlns:mc="sap.suite.ui.microchart" height="100%" displayBlock="true">
+	<tnt:ToolPage id="page">
+		<tnt:mainContents>
+			<HBox>
+				<l:HorizontalLayout class="sapUiContentPadding">
+					<Image id="idimage" src="./img/microphone-off.png" densityAware="true" width="5rem" press="handleImagePress"></Image>
+					<TextArea id="idSpeechtext" value="Tap the microphone to capture your speech to manage Jira items" rows="3" width="35rem" editable="false"
+						placeholder="Tap the microphone to capture your speech"/>
+				</l:HorizontalLayout>
+				<ToolbarSpacer/>
+				<VBox justifyContent="Center" alignItems="Center">
+					<HBox id="idSprintForm">
+						<Label id="idSprintNameLabel" text="" class="sapUiSmallMarginTop sapUiTinyMarginBeginEnd"></Label>
+						<MultiInput id="idSprintProjectname" width="14rem" maxTokens="10" showValueHelp="false" editable="false" class="sapUiTinyMarginBegin"/>
+					</HBox>
+					<HBox>
+						<Label id="idActiveSprintName" text="Active Sprint: " class="sapUiSmallMarginTop sapUiTinyMarginBeginEnd"></Label>
+						<Input id="idActiveSprintname" width="14rem" showValueHelp="false" editable="false"/>
+					</HBox>
+				</VBox>
+
+			</HBox>
+			<ui:Table id="idVoiceTablewl" rows="{/items}" visible="false" enableCellFilter="true" selectionMode="None">
+				<ui:columns>
+					<ui:Column>
+						<Label text="Jira Items"/>
+						<ui:template>
+							<Text text="{name}" wrapping="false"/>
+						</ui:template>
+					</ui:Column>
+					<ui:Column>
+						<Label text="Actions"/>
+						<ui:template>
+							<Button id="idActBtn" text="{btntext}" press="onPressLogEffortVoice"></Button>
+						</ui:template>
+					</ui:Column>
+				</ui:columns>
+			</ui:Table>
+			<ui:TreeTable id="TreeTableBasic" rows="{path:'vrModel>/items/Details', parameters: {arrayNames:['backlog']}}" enableSelectAll="false"
+				ariaLabelledBy="title" selectionMode="None" visibleRowCount="5">
+				<ui:extension>
+					<OverflowToolbar>
+						<Title id="title" text="Manage Jira Items"/>
+						<ToolbarSpacer></ToolbarSpacer>
+						<!--	<MenuButton text="Consolidated View">
+										<menu>
+											<Menu itemSelected="onMenuAction">
+												<MenuItem text="My Consolidation Status" press="onPressMyConsolidationView" visible="{vrModel>type}"/>
+												<MenuItem text="Overall JIRA Status" press="onPressConsolidatedView" visible="{vrModel>type}"/>
+												<MenuItem text="Team Status" press="onPressMyTeamStatus" visible="{vrModel>type}"/>
+											</Menu>
+										</menu>
+									</MenuButton>-->
+						<!--<Button text="People View" press="onPressConsolidatedView" visible="{vrModel>type}"/>
+									<Button text="Status View" press="onPressStatusView" visible="{vrModel>type}"/>
+									<Button text="Release View" press="onPressRelelaseView" visible="{vrModel>type}"/>-->
+						<MenuButton text="Views" visible="{vrModel>type}">
+							<menu>
+								<Menu itemSelected="onPressDifferentViews">
+									<MenuItem text="People View"/>
+									<MenuItem text="Status View"/>
+									<!--<MenuItem text="Planner View"/>-->
+									<!--<MenuItem text="Insight View"/>-->
+								</Menu>
+							</menu>
+						</MenuButton>
+						<MenuButton text="Show Items" visible="{vrModel>type}">
+							<menu>
+								<Menu itemSelected="onPressRecentlyLogged">
+									<MenuItem text="Show Latest Items"/>
+									<MenuItem text="Show My Items"/>
+								</Menu>
+							</menu>
+						</MenuButton>
+						<!--	<Button text="Show Latest Items" press="onPressRecentlyLogged" visible="{vrModel>type}"/>-->
+						<Button text="Add Jira Items" press="onPressAddBacklog"/>
+						<!--<Button text="Mail Planner" press="onPressmailPlanning"/>-->
+						<Button text="Refresh Predicted Efforts" press="onPressMLView" visible="{vrModel>type}"/>
+					</OverflowToolbar>
+				</ui:extension>
+				<ui:columns>
+					<ui:Column hAlign="Left" filterProperty="name">
+						<Label text="Jira Item"/>
+						<ui:template>
+							<Link text="{vrModel>name}" press="handleBacklogPress" wrapping="true"/>
+						</ui:template>
+					</ui:Column>
+					<ui:Column hAlign="Left">
+						<Label text="Efforts"/>
+						<ui:template>
+							<mc:InteractiveBarChart labelWidth="25%" selectionEnabled="false" visible="{vrModel>type}">
+								<mc:bars>
+									<mc:InteractiveBarChartBar label="Estimated Time" value="{vrModel>totaleffort}" class="bgcolorchange"/>
+									<mc:InteractiveBarChartBar label="Remaining Time" value="{vrModel>remainingeffort}"/>
+									<mc:InteractiveBarChartBar label="Logged Time" value="{vrModel>loggedeffort}"/>
+								</mc:bars>
+							</mc:InteractiveBarChart>
+						</ui:template>
+					</ui:Column>
+					<ui:Column id="idTablePredictedValue" visible="false" hAlign="Left">
+						<Label text="Remaining Effort (Predicted)"/>
+						<ui:template>
+							<Text text="{vrModel>predictedValue}"/>
+						</ui:template>
+					</ui:Column>
+					<ui:Column id="idTableComment" visible="false" hAlign="Left">
+						<Label text="Comment"/>
+						<ui:template>
+							<Input value="{vrModel>comment}"/>
+						</ui:template>
+					</ui:Column>
+					<ui:Column width="10%" id="idTableAssignee" visible="true" hAlign="Left">
+						<Label text="Assignee"/>
+						<ui:template>
+							<Text text="{vrModel>responsible}"/>
+						</ui:template>
+					</ui:Column>
+					<ui:Column width="10%" hAlign="Left" filterProperty="status">
+						<Label text="Status"/>
+						<ui:template>
+							<!--	<Text id="idStatusHome" text="{vrModel>status}"></Text>-->
+							<ObjectStatus id="idStatusHome" class="sapUiSmallMarginBottom" text="{vrModel>status}"
+								state="{ path: 'vrModel>status', formatter: '.formatter.BacklogStatus' }"/>
+						</ui:template>
+					</ui:Column>
+					<ui:Column width="10%" hAlign="Left" tooltip="Date of effort">
+						<Label text="Last logged date"/>
+						<ui:template>
+							<Text
+								text="{ path: 'vrModel>updated', type: 'sap.ui.model.type.Date', formatOptions: { style: 'full', source: { pattern: 'yyyy/MM/dd' } } }"/>
+						</ui:template>
+					</ui:Column>
+					<ui:Column width="10%" hAlign="Left" tooltip="Date of effort">
+						<Label text="Date"/>
+						<ui:template>
+							<DatePicker id="idDatePicker" value="{vrModel>date}" valueFormat="yyyy-MM-dd" change="handleChange"/>
+							<!--	visible="{vrModel>type}"-->
+						</ui:template>
+					</ui:Column>
+					<ui:Column width="18%" hAlign="Left">
+						<Label text="Quick Actions"/>
+						<ui:template>
+							<l:VerticalLayout class="sapUiContentPadding">
+								<Button width="9rem" text="Log work" press="onPressWorklog" visible="{vrModel>type}">
+									<dependents>
+										<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.worklog" type="XML"/>
+									</dependents>
+								</Button>
+								<Button width="9rem" text="Change status" press="onPressStatus">
+									<dependents>
+										<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.status" type="XML"/>
+									</dependents>
+								</Button>
+								<!--<Button width="9rem" text="DoD Confirmation" press="onPressDoD">-->
+								<!--	<dependents>-->
+								<!--		<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.DoDConfirmation" type="XML"/>-->
+								<!--	</dependents>-->
+								<!--</Button>-->
+							</l:VerticalLayout>
+						</ui:template>
+					</ui:Column>
+				</ui:columns>
+			</ui:TreeTable>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+	<!--	</content>-->
+	<!--</Page>-->
+	<!--</pages>-->
+	<!--	</App>-->
+	<!--</Shell>-->
+</mvc:View>

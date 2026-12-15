@@ -1,0 +1,94 @@
+<c:FragmentDefinition xmlns="sap.ui.table" xmlns:dnd="sap.ui.core.dnd" xmlns:mvc="sap.ui.core.mvc" xmlns:l="sap.ui.layout"
+	xmlns:c="sap.ui.core" xmlns:m="sap.m">
+	<m:Dialog id="defaultItemDialog" title="Configure Items">
+		<!-- <m:content> -->
+		<!--<m:IconTabBar id="idIconTabBar3" select="onPressConfigureTabChange" class="sapUiResponsiveContentPadding">-->
+		<!--	<m:items>-->
+		<!--		<m:IconTabFilter key="default" text="Default Items">-->
+		<m:content>
+			<Table id="defaultItemstable" ariaLabelledBy="title" rows="{ path: 'DefaultItemsModel>/items' }" visibleRowCount="6">
+				<extension>
+					<m:OverflowToolbar class="sapMTBHeader-CTX">
+						<m:Title text="Backlogs ({= ${DefaultItemsModel>/items}.length })"/>
+						<m:ToolbarSpacer/>
+						<m:Button icon="sap-icon://add" press=".addDefaultItem" type="Transparent"/>
+					</m:OverflowToolbar>
+				</extension>
+				<columns>
+					<Column hAlign="Left" sortProperty="summary" filterProperty="summary">
+						<m:Text text="Backlog Name"/>
+						<template>
+							<!--<m:ComboBox width="100%" selectedKey="{DefaultItemsModel>key}" items="{ path: 'DefaultItemsModel>/items',templateShareable:false }">-->
+							<!--	<c:Item key="{DefaultItemsModel>key}" text="{DefaultItemsModel>summary}"/>-->
+							<!--</m:ComboBox>-->
+							<m:Input id="defaultBacklogs" placeholder="Enter Summary" showSuggestion="true"
+								valueState="{= ${DefaultItemsModel>summary}==='' ? 'Error': None}" value="{DefaultItemsModel>summary}"
+								suggestionItemSelected="setItemsDefault" suggestionItems="{ path: 'AllJiraItemsModel>/items' }">
+								<m:suggestionItems>
+									<c:Item text="{AllJiraItemsModel>summary}" key="{AllJiraItemsModel>key}"/>
+								</m:suggestionItems>
+							</m:Input>
+						</template>
+					</Column>
+					<Column hAlign="Left" sortProperty="version" filterProperty="version">
+						<m:Text text="Version"/>
+						<template>
+							<!--<m:ComboBox width="100%" selectedKey="{DefaultItemsModel>epicName}" items="{ path: 'VersionModel>/Details' }">-->
+							<!--	<c:Item key="{VersionModel>name}" text="{VersionModel>name}"/>-->
+							<!--</m:ComboBox>-->
+							<m:Input id="defaultVersions" placeholder="No Version" showSuggestion="true" value="{DefaultItemsModel>version}"
+								suggestionItems="{ path: 'VersionModel>/Details' }">
+								<m:suggestionItems>
+									<c:Item text="{VersionModel>name}"/>
+								</m:suggestionItems>
+							</m:Input>
+						</template>
+					</Column>
+					<Column hAlign="Left" sortProperty="epicName" filterProperty="epicName">
+						<m:Text text="Epic"/>
+						<template>
+							<!--<m:ComboBox width="100%" selectedKey="{DefaultItemsModel>key}" items="{ path: 'DefaultItemsModel>/items' }">-->
+							<!--	<c:Item key="{DefaultItemsModel>key}" text="{DefaultItemsModel>epicName}"/>-->
+							<!--</m:ComboBox>-->
+							 <m:Input
+								id="defaultEpics"
+								placeholder="No Epic"
+								suggestionItemSelected="setEpciOfDefaultItem"
+								showSuggestion="true"
+								valueState="{= ${DefaultItemsModel>epicName}==='' ? 'None': None}"
+								value ="{DefaultItemsModel>epicName}"
+								suggestionItems="{ path: 'EpicModel>/Details' }">
+								<m:suggestionItems>
+									<c:Item text="{EpicModel>epicName}" key="{EpicModel>epicId}"/>
+								</m:suggestionItems>
+							</m:Input>
+							<!--<m:Text id="defaultEpics" text="{DefaultItemsModel>epicName}"></m:Text>-->
+						</template>
+					</Column >
+					<Column hAlign="Left" sortProperty="key" filterProperty="key">
+						<m:Text text="Epic Id"/>
+						<template>
+							<m:Text id="defaultBacklogid" text="{DefaultItemsModel>epicId}"></m:Text>
+						</template>
+					</Column>
+					<Column width="10%" hAlign="Center">
+						<m:Text text="Remove"/>
+						<template>
+							<m:Button type="Transparent" enabled="true" id="defaultItemRemove" tooltip="Delete Item" icon="sap-icon://delete" press="deleteDefaultItem"/>
+						</template>
+					</Column>
+				</columns>
+			</Table>
+		</m:content>
+		<!-- </m:content> -->
+		<!-- <m:footer> -->
+		<m:OverflowToolbar>
+			<m:ToolbarSpacer/>
+			<!--<m:Button text="Confirm" id="confirmTeamDetails" width="6rem" visible="false" type="Emphasized" press="SaveTeamConfiguration"/>-->
+			<m:Button text="Confirm" id="confirmDefault" width="6rem" type="Emphasized" press="SaveDefaultItems"/>
+			<m:Button text="Cancel" id="cancelDefault" width="6rem" type="Transparent" press="CancelDefaultItems"/>
+		</m:OverflowToolbar>
+		<!-- </m:footer> -->
+		<!-- </m:Page> -->
+	</m:Dialog>
+</c:FragmentDefinition>
