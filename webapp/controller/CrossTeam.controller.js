@@ -3946,7 +3946,7 @@ sap.ui.define([
 			var i = '{"fields": {},"transition": {"id":' + t + "}}";
 			jQuery.ajax({
 				type: "POST",
-				url: "http://10.236.6.63:8085/hello-jira-2.0/DispatchPostCall",
+				url: "/jira-proxy",
 				cache: false,
 				dataType: "json",
 				data: {
@@ -3993,7 +3993,7 @@ sap.ui.define([
 			var u = '{"timeSpentSeconds":"' + t * 3600 + '","comment":"' + r + '"}'; //,"started":"' + n + '"}';
 			jQuery.ajax({
 				type: "POST",
-				url: "http://10.236.6.63:8085/hello-jira-2.0/DispatchPostCall",
+				url: "/jira-proxy",
 				cache: false,
 				dataType: "json",
 				data: {

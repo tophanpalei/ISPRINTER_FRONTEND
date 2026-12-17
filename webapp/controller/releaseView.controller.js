@@ -69,9 +69,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			this.aInsightEfforts = [];
 			this.aBreadCrumb = [];
 			this.sDispatchGetCallRecent = "/VRGET/hello-jira-2.0/DispatchGetCallRecent";
-			this.sDispatchGetCall = "/VRGET/hello-jira-2.0/DispatchGetCall";
+			this.sDispatchGetCall = "/jira-proxy";
 			this.sDispatchMLPostCall = "/VRGET/hello-jira-2.0/DispatchMLPostCall";
-			this.sDispatchPostCall = "/VRGET/hello-jira-2.0/DispatchPostCall";
+			this.sDispatchPostCall = "/jira-proxy";
 			this.sJiraAPI = "https://jira.tools.sap";
 		},
 		onFocus: function () {
@@ -197,11 +197,18 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			var s = jQuery.ajax({
 				type: "GET",
 				contentType: "application/json",
-				url: "/VR/jira-mongo-db-service-1.0/vr-jira/getAllUsers",
+				url: "/odata/v4/capacity-planning/UserJiraProjects",
 				dataType: "json",
 				async: false,
-				success: function (t, s, i) {
-					e.setData(t);
+				success: function (result, s, i) {
+					var grouped = {};
+					(result.value || []).forEach(function (item) {
+						if (!grouped[item.userId]) {
+							grouped[item.userId] = { uid: item.userId, jiraProject: [] };
+						}
+						grouped[item.userId].jiraProject.push({ jiraProject: item.teamName });
+					});
+					e.setData(Object.values(grouped));
 					a.getView().setModel(e, "vruserModel");
 					a.onLoadReleaseItems();
 					// a.onLoadPreference();
@@ -324,22 +331,24 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			if(r=="All"){
 				r = "DTAPPSFIN2"
 			}
-			var u = "/VR/jira-mongo-db-service-1.0/vr-jira/get-release_view_data/" + r;
 			jQuery.ajax({
 				type: "POST",
-				url: u,
+				url: "/odata/v4/capacity-planning/fetchReleaseViewData",
 				cache: false,
-				dataType: "text",
-				crossDomain: true,
-				data: {
+				contentType: "application/json",
+				dataType: "json",
+				data: JSON.stringify({
+					teamName: r,
 					fixVersion: e
-				},
-				success: function (e) {
+				}),
+				success: function (result) {
 					t.getView().byId("releaseViewPageId").setBusy(false);
-					if (e === "[]") {
+					var data = result.value || result;
+					if (!data || data === "[]" || (typeof data === "string" && JSON.parse(data).length === 0)) {
 						o.show("There is no open epic available");
 					} else {
-						t.onLoadCardRelease(JSON.parse(e));
+						var parsed = typeof data === "string" ? JSON.parse(data) : data;
+						t.onLoadCardRelease(parsed);
 					}
 				},
 				error: function (e) {

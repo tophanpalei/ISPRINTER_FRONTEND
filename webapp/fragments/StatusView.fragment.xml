@@ -1,21 +1,21 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout"
 	xmlns:mvc="sap.ui.core.mvc" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data"
 	xmlns:c="sap.suite.ui.commons" xmlns:ui="sap.ui.table" xmlns:mc="sap.suite.ui.microchart">
-	<Dialog title='Status View' contentHeight="100%" contentWidth="100%">
+	<Dialog title='Status View' contentHeight="90%" contentWidth="95%">
 		<content>
-			<VBox>
+			<VBox fitContainer="true">
 				<HBox id="idVboxstatus" class="sapUiLargeMarginBegin sapUiSmallMarginBottom"></HBox>
 				<ui:TreeTable id="TreeTableStatusTeam" rows="{path:'BaseTableModel>/items/Details', parameters: {arrayNames:['backlog']}}"
-					enableSelectAll="false" ariaLabelledBy="title" selectionMode="None" visibleRowCount="3" class="sapUiSmallMarginTop">
+					enableSelectAll="false" ariaLabelledBy="title" selectionMode="None" visibleRowCount="12" class="sapUiSmallMarginTop">
 					<ui:extension></ui:extension>
 					<ui:columns>
-						<ui:Column hAlign="Left">
+						<ui:Column hAlign="Left" width="25%">
 							<Label text="Jira Item"/>
 							<ui:template>
 								<Link text="{BaseTableModel>name}" press="handleBacklogPress" wrapping="true"/>
 							</ui:template>
 						</ui:Column>
-						<ui:Column hAlign="Left">
+						<ui:Column hAlign="Left" width="20%">
 							<Label text="Efforts"/>
 							<ui:template>
 								<mc:InteractiveBarChart labelWidth="25%" selectionEnabled="false" visible="{BaseTableModel>type}">
@@ -27,19 +27,19 @@
 								</mc:InteractiveBarChart>
 							</ui:template>
 						</ui:Column>
-						<ui:Column hAlign="Left">
+						<ui:Column hAlign="Left" width="15%">
 							<Label text="Last Updated"/>
 							<ui:template>
 								<Text text="{BaseTableModel>updated}"/>
 							</ui:template>
 						</ui:Column>
-						<ui:Column hAlign="Left">
+						<ui:Column hAlign="Left" width="25%">
 							<Label text="Assignee"/>
 							<ui:template>
 								<Text text="{BaseTableModel>responsible}"/>
 							</ui:template>
 						</ui:Column>
-						<ui:Column hAlign="Left">
+						<ui:Column hAlign="Left" width="15%">
 							<Label text="Status/Type"/>
 							<ui:template>
 								<VBox>
