@@ -70,9 +70,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			this.aInsightEfforts = [];
 			this.aBreadCrumb = [];
 			this.sDispatchGetCallRecent = "/VRGET/hello-jira-2.0/DispatchGetCallRecent";
-			this.sDispatchGetCall = "/VRGET/hello-jira-2.0/DispatchGetCall";
+			this.sDispatchGetCall = "/jira-proxy";
 			this.sDispatchMLPostCall = "/VRGET/hello-jira-2.0/DispatchMLPostCall";
-			this.sDispatchPostCall = "/VRGET/hello-jira-2.0/DispatchPostCall";
+			this.sDispatchPostCall = "/jira-proxy";
 			this.sJiraAPI = "https://jira.tools.sap";
 		},
 		onFocus: function () {
@@ -198,11 +198,18 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			var s = jQuery.ajax({
 				type: "GET",
 				contentType: "application/json",
-				url: "/VR/jira-mongo-db-service-1.0/vr-jira/getAllUsers",
+				url: "/odata/v4/capacity-planning/UserJiraProjects",
 				dataType: "json",
 				async: false,
-				success: function (t, s, i) {
-					e.setData(t);
+				success: function (result, s, i) {
+					var grouped = {};
+					(result.value || []).forEach(function (item) {
+						if (!grouped[item.userId]) {
+							grouped[item.userId] = { uid: item.userId, jiraProject: [] };
+						}
+						grouped[item.userId].jiraProject.push({ jiraProject: item.teamName });
+					});
+					e.setData(Object.values(grouped));
 					a.getView().setModel(e, "vruserModel");
 					a.fetchJIRATeam()
 					// a.onPressConsolidatedView();
@@ -902,7 +909,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			}).value(function (e) {
 				return e.sum
 			});
-			var b = o.append("circle").attr("r", a / 2).style("opacity", 0).on("click", V);
+			var b = o.append("circle").attr("r", a / 2).style("opacity", 0).style("pointer-events", "all").style("cursor", "pointer").on("click", V);
 			b.append("title").text(e.name);
 			var D = n.nodes(e).slice(1);
 			var w = o.selectAll("path").data(D).enter().append("path").attr("d", l).style("fill", function (e) {
@@ -957,8 +964,8 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			}
 
 			function V(e) {
-				sap.ui.controller("Capacity-Planning.Capacity_Planning_App.controller.peopleView").onLoadTableD31(e);
 				if (!e.parent) return;
+				sap.ui.controller("Capacity-Planning.Capacity_Planning_App.controller.peopleView").onLoadTableD31(e);
 				S(e.parent, e)
 			}
 

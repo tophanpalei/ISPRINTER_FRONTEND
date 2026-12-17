@@ -69,9 +69,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			this.aInsightEfforts = [];
 			this.aBreadCrumb = [];
 			this.sDispatchGetCallRecent = "/VRGET/hello-jira-2.0/DispatchGetCallRecent";
-			this.sDispatchGetCall = "/VRGET/hello-jira-2.0/DispatchGetCall";
+			this.sDispatchGetCall = "/jira-proxy";
 			this.sDispatchMLPostCall = "/VRGET/hello-jira-2.0/DispatchMLPostCall";
-			this.sDispatchPostCall = "/VRGET/hello-jira-2.0/DispatchPostCall";
+			this.sDispatchPostCall = "/jira-proxy";
 			this.sJiraAPI = "https://jira.tools.sap"
 			this.getDayPlanner();
 		},
@@ -432,11 +432,18 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			var s = jQuery.ajax({
 				type: "GET",
 				contentType: "application/json",
-				url: "/VR/jira-mongo-db-service-1.0/vr-jira/getAllUsers",
+				url: "/odata/v4/capacity-planning/UserJiraProjects",
 				dataType: "json",
 				async: false,
-				success: function (t, s, i) {
-					e.setData(t);
+				success: function (result, s, i) {
+					var grouped = {};
+					(result.value || []).forEach(function (item) {
+						if (!grouped[item.userId]) {
+							grouped[item.userId] = { uid: item.userId, jiraProject: [] };
+						}
+						grouped[item.userId].jiraProject.push({ jiraProject: item.teamName });
+					});
+					e.setData(Object.values(grouped));
 					a.getView().setModel(e, "vruserModel");
 					a.onLoadPreference();
 					a.fetchJIRATeam()
@@ -496,10 +503,11 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			this.predictData = {};
 			this.oPreferencedataModel = new t;
 			this.oPredictdataModel = new t;
+			var userId = this.getView().getModel("UserData").getData().name;
 			var s = jQuery.ajax({
 				type: "GET",
 				contentType: "application/json",
-				url: "/VR/jira-mongo-db-service-1.0/vr-jira/getEmailPreferenceByUserId/" + this.getView().getModel("UserData").getData().name,
+				url: "/odata/v4/capacity-planning/UserPreferences(userId='" + userId + "')",
 				dataType: "json",
 				async: false,
 				success: function (e, t, s) {
@@ -556,28 +564,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 				}
 			})
 		},
-		saveLoginUserData: function (e) {
-			var t = this;
-			var a = new Date;
-			var s = [a.getMonth() + 1, a.getDate(), a.getFullYear()].join("/") + " " + [a.getHours(), a.getMinutes(), a.getSeconds()].join(":");
-			var i = {
-				userId: e,
-				timestamp: s
-			};
-			var r = JSON.stringify(i);
-			var o = jQuery.ajax({
-				type: "POST",
-				contentType: "application/json",
-				url: "/VR/jira-mongo-db-service-1.0/vr-jira/save-landing-user",
-				dataType: "text",
-				async: true,
-				data: r,
-				success: function (e, a, s) {
-					t.sUniqueId = JSON.parse(e).id
-				},
-				error: function () {}
-			})
-		},
+		saveLoginUserData: function (e) {},
 		onLoadUserInfo: function () {
 			var e = this;
 			var t = new sap.ui.model.json.JSONModel;
@@ -1477,16 +1464,18 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 				this.subtaskprefset = false
 			}
 			var l = this;
-			if (this.preferenceData.userid === undefined) {
-				var u = jQuery.ajax({
+			var prefExists = this.preferenceData.userId !== undefined;
+			if (!prefExists) {
+				jQuery.ajax({
 					type: "POST",
 					contentType: "application/json",
-					url: "/VR/jira-mongo-db-service-1.0/vr-jira/saveEmailPreference",
-					dataType: "text",
+					url: "/odata/v4/capacity-planning/UserPreferences",
+					dataType: "json",
 					async: true,
 					data: n,
 					success: function (e, t, a) {
 						o.show("User Preference Saved Successfully");
+						l.preferenceData.userId = r.userId;
 						l.loadmybacklog()
 					},
 					error: function () {
@@ -1494,11 +1483,11 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 					}
 				})
 			} else {
-				var u = jQuery.ajax({
-					type: "PUT",
+				jQuery.ajax({
+					type: "PATCH",
 					contentType: "application/json",
-					url: "/VR/jira-mongo-db-service-1.0/vr-jira/updateEmailPreference",
-					dataType: "text",
+					url: "/odata/v4/capacity-planning/UserPreferences(userId='" + i + "')",
+					dataType: "json",
 					async: true,
 					data: n,
 					success: function (e, t, a) {
@@ -1875,6 +1864,22 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 						subtaskstatus: "",
 						itemtype: e[0].issues[u].fields.issuetype.name
 					})
+				} else {
+					o.push({
+						backlogkey: e[0].issues[u].key,
+						name: e[0].issues[u].fields.summary,
+						priority: e[0].issues[u].fields.priority.name,
+						totaleffort: parseFloat(e[0].issues[u].fields.timeoriginalestimate / 3600),
+						remainingeffort: parseFloat(e[0].issues[u].fields.timeestimate / 3600),
+						loggedeffort: parseFloat(e[0].issues[u].fields.timespent / 3600),
+						comment: "",
+						date: "",
+						type: true,
+						status: e[0].issues[u].fields.status.name,
+						responsible: s,
+						updated: e[0].issues[u].fields.updated.slice(0, 10),
+						itemtype: e[0].issues[u].fields.issuetype.name
+					});
 				}
 			}
 			if (this.getView().getModel("MLModel") !== undefined) {
@@ -2467,15 +2472,18 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			//this.oBenchMarking.peopleView = "Yes";
 			//this.oBenchMarking.statusView = "No";
 			//this.onSavebenchmarking(this.oBenchMarking);
+			var that = this;
 			if (!this._oConsolidatedViewDialog) {
 				this._oConsolidatedViewDialog = sap.ui.xmlfragment("Capacity-Planning.Capacity_Planning_App.fragments.consolidationView", this);
 				this.getView().addDependent(this._oConsolidatedViewDialog)
 			}
-			this._oConsolidatedViewDialog.open();
 			if (sap.ui.getCore().byId("TreeTableStatusSunburst").getModel("BaseTableModelSunburst") !== undefined) {
 				sap.ui.getCore().byId("TreeTableStatusSunburst").getModel("BaseTableModelSunburst").setData([])
 			}
-			this.onLoadChartDataD3()
+			this._oConsolidatedViewDialog.attachEventOnce("afterOpen", function () {
+				that.onLoadChartDataD3();
+			});
+			this._oConsolidatedViewDialog.open();
 		},
 		getSystemStatus: function () {
 			var that = this;
@@ -2882,7 +2890,13 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 		},
 		onLoadChartDataD3: function () {
 			var e = [];
-			var t = this.getView().getModel("AddChartBaseModel").getData().items.Details.backlog;
+			var oModel = this.getView().getModel("AddChartBaseModel");
+			if (!oModel) {
+				sap.m.MessageToast.show("Loading Jira project data, please wait and try again in a moment.");
+				this.fetchJIRATeam();
+				return;
+			}
+			var t = oModel.getData().items.Details.backlog;
 			var a = [],
 				s = [],
 				i = t.length,
@@ -3128,6 +3142,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 					left: 480
 				},
 				a = Math.min(t.top, t.right, t.bottom, t.left) - 2;
+			d3.select("#idVbox").selectAll("svg").remove();
 
 			function s(e, t) {
 				return e.dx * e.depth * a / 3 > 14
@@ -3438,16 +3453,25 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			//this.oBenchMarking.statusView = "Yes";
 			//this.oBenchMarking.peopleView = "No";
 			//this.onSavebenchmarking(this.oBenchMarking);
+			var that = this;
 			if (!this._oStatuschartViewDialog) {
 				this._oStatuschartViewDialog = sap.ui.xmlfragment("Capacity-Planning.Capacity_Planning_App.fragments.StatusView", this);
 				this.getView().addDependent(this._oStatuschartViewDialog)
 			}
+			this._oStatuschartViewDialog.attachEventOnce("afterOpen", function () {
+				that.onLoadChartStatusDataD3();
+			});
 			this._oStatuschartViewDialog.open();
-			this.onLoadChartStatusDataD3()
 		},
 		onLoadChartStatusDataD3: function () {
 			var e = [];
-			var t = this.getView().getModel("AddChartBaseModel").getData().items.Details.backlog;
+			var oModel = this.getView().getModel("AddChartBaseModel");
+			if (!oModel) {
+				sap.m.MessageToast.show("Loading Jira project data, please wait and try again in a moment.");
+				this.fetchJIRATeam();
+				return;
+			}
+			var t = oModel.getData().items.Details.backlog;
 			var a = [],
 				s = [],
 				i = t.length,
@@ -3510,6 +3534,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 				},
 				a = 960 - t.left - t.right,
 				s = 350 - t.top - t.bottom;
+			d3.select("#idVboxstatus").selectAll("svg").remove();
 			var i = d3.scale.linear().range([0, a]);
 			var r = 20;
 			var o = d3.scale.ordinal().range(["steelblue", "#ccc"]);
@@ -3625,7 +3650,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 			var a = [];
 			var s = [];
 			var i = sap.ui.getCore().getModel("BaseModelCore").getData().items.Details.backlog;
-			if (e.depth === 1) {
+			if (e.depth === 0) {
+				s.push(i);
+			} else if (e.depth === 1) {
 				var r = e.name;
 				var o = "";
 				var n = {
@@ -3892,22 +3919,24 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/ui/model/json/JSONModel", "sap
 					n = i.name
 				}
 			}
-			var u = "/VR/jira-mongo-db-service-1.0/vr-jira/get-release_view_data/" + r;
 			jQuery.ajax({
 				type: "POST",
-				url: u,
+				url: "/odata/v4/capacity-planning/fetchReleaseViewData",
 				cache: false,
-				dataType: "text",
-				crossDomain: true,
-				data: {
+				contentType: "application/json",
+				dataType: "json",
+				data: JSON.stringify({
+					teamName: r,
 					fixVersion: e
-				},
-				success: function (e) {
+				}),
+				success: function (result) {
 					sap.ui.getCore().byId("idReleaseCard").setBusy(false);
-					if (e === "[]") {
+					var data = result.value || result;
+					if (!data || data === "[]" || (typeof data === "string" && JSON.parse(data).length === 0)) {
 						o.show("There is no open epic available")
 					} else {
-						t.onLoadCardRelease(JSON.parse(e))
+						var parsed = typeof data === "string" ? JSON.parse(data) : data;
+						t.onLoadCardRelease(parsed)
 					}
 				},
 				error: function (e) {

@@ -693,9 +693,9 @@ sap.ui.define([
 						label: UserNameModel.userMapping[i],
 						// template: new sap.m.ObjectStatus({text:"{originalEstimate/"+i+"}"})
 						template: new sap.m.Input({
-							value: "{PlanningModel>" + i + "}"
+							value: "{PlanningModel>" + i + "}",
+							textAlign: "End"
 						}),
-						type: "Number",
 						width: "3.5%"
 					});
 					oTreeTable.addColumn(c);
@@ -1461,10 +1461,15 @@ sap.ui.define([
 
 		// Effort table updation
 		setAvailableEfforts: function (oEvent) {
-			try {
-				oEvent.getSource().getParent().oParent.oBindingContexts.PlanningModel.getObject()["isUpdated"] = true;
-			} catch (error) {
-				console.log(error);
+			if (oEvent) {
+				try {
+					const context = oEvent.getSource().getParent()?.oParent?.oBindingContexts?.PlanningModel;
+					if (context) {
+						context.getObject()["isUpdated"] = true;
+					}
+				} catch (error) {
+					console.log(error);
+				}
 			}
 			// this.getView().byId("jiraSyncid").setEnabled(true);
 			let EffortData = this.getView().byId("EffortTable").getModel().getData();
@@ -1515,16 +1520,16 @@ sap.ui.define([
 					totalEffortofEachEpic = 0;
 					PlanningData.epics[key].jiraItems.forEach(item => {
 						totalEffortofEachTaks = 0;
-						const userDetails = {};
-						(item.originalEstimates || []).forEach(est => {
-							userDetails[est.userId] = {
-								username: est.username,
-								effort: Number(est.originalestimate) || 0
-							};
-						});
 						productiveUsersId.forEach(userId => {
-							const userData = userDetails[userId];
-							const effort = userData ? userData.effort : 0;
+							let effort;
+							if (item[userId] !== undefined && item[userId] !== null && item[userId] !== "") {
+								// User has typed a value OR value was already set — use it directly
+								effort = Number(item[userId]) || 0;
+							} else {
+								// First load — populate from originalEstimates stored in model
+								const est = (item.originalEstimates || []).find(e => e.userId === userId);
+								effort = est ? Number(est.originalestimate) || 0 : 0;
+							}
 							item[userId] = effort;
 							PlanningData.epics[key][userId] =
 								(PlanningData.epics[key][userId] || 0) + effort;
@@ -1537,17 +1542,13 @@ sap.ui.define([
 						totalEffortofEachEpic;
 				}
 			}
-			// Making the available effort first equal to total effort considering leaves
-			PlanningData.epics.forEach(epic => {
-				productiveUsersId.forEach(user => {
-					// if (epic[user] != null) {
-					EffortData.rows[0][user] = +(+EffortData.rows[0][user]).toFixed(2);
-					EffortData.rows[1][user] = EffortData.rows[0][user];
-					// }
-				});
+			// Reset remaining = available once before subtracting any epic effort
+			productiveUsersId.forEach(user => {
+				EffortData.rows[0][user] = +(+EffortData.rows[0][user]).toFixed(2);
+				EffortData.rows[1][user] = EffortData.rows[0][user];
 			});
 
-			// Reducing the available efforts of productiveUsersId
+			// Subtract each epic's total effort from remaining capacity
 			PlanningData.epics.forEach(epic => {
 				productiveUsersId.forEach(user => {
 					if (epic[user] != null) {
@@ -1602,7 +1603,7 @@ sap.ui.define([
 				this.getView().byId("EffortTable").setWidth("87%");
 			}
 			// APIHelper.updateSprintPlanning.bind(this)(BaseModel);
-			this.SaveSprintDetails();
+			// this.SaveSprintDetails();
 		},
 
 		deleteRow: function (oEvent) {
@@ -1909,30 +1910,26 @@ sap.ui.define([
 					this._oPopover = e;
 					this.getView().addDependent(this._oPopover);
 					this._oPopover.open();
+					this._initCreateItemFragment();
 				}
 					.bind(this));
 			} else {
 				this._oPopover.open();
+				this._initCreateItemFragment();
 			}
+		},
+		_initCreateItemFragment: function () {
 			var oMultiInput1 = sap.ui.getCore().byId("multiInputId");
+			if (!oMultiInput1) return;
 			oMultiInput1.setTokens([
 				new Token({
 					text: "Label 1",
 					key: "0001"
 				})
 			]);
-
-			// add validator
-			var fnValidator = function (args) {
-				var text = args.text;
-
-				return new Token({
-					key: text,
-					text: text
-				});
-			};
-
-			oMultiInput1.addValidator(fnValidator);
+			oMultiInput1.addValidator(function (args) {
+				return new Token({ key: args.text, text: args.text });
+			});
 		},
 		handleCreateItemClearButton: function () {
 			sap.ui.getCore().byId("inputTitle").setValue("");
@@ -2323,7 +2320,7 @@ sap.ui.define([
 			this.getView().getModel("PlanningModel").setData(oPlanningData);
 			this.setAvailableEfforts();
 		},
-		SaveSprintDetails: function () {
+		SaveSprintDetails: async function () {
 			// let oData = this.getView().byId("Availability").getModel().getData().rows;
 			// let effortData = this.getView().byId("EffortTable").getModel().getData();
 			// effortData.rows = JSON.parse(JSON.stringify(BaseEffortWithoutLeave)).results;
@@ -2350,17 +2347,15 @@ sap.ui.define([
 					this.getView().getModel("UserModel").getData().results
 						.forEach(person => {
 							const effort = j[person.Inumber];
-							if (effort !== null &&
-								effort !== undefined &&
-								effort !== "") {
-								j.originalEstimates.push({
-									// ID: crypto.randomUUID(),
-									userId: person.Inumber,
-									username: person.name || person.Name || "",
-									originalestimate: Number(effort),
-									// jiraItem_ID: j.ID
-								});
-							}
+							const effortValue = (effort === null || effort === undefined || effort === "")
+								? 0
+								: Number(effort);
+							j.originalEstimates.push({
+								ID: crypto.randomUUID(),
+								userId: person.Inumber,
+								username: person.name || person.Name || "",
+								originalestimate: effortValue
+							});
 						});
 					// CAP Assignee structure
 					j.assignees = [];
@@ -2434,15 +2429,16 @@ sap.ui.define([
 				}
 			}
 
-			for (const comp of Data.companyHolidays) {
+			for (const comp of (Data.companyHolidays || [])) {
 				delete comp.sprintDetails_ID;
 			}
 
-			for (const leave of Data.employeeLeavesDetails) {
+			for (const leave of (Data.employeeLeavesDetails || [])) {
 				delete leave.sprintDetails_ID;
 			}
 
-			APIHelper.updateSprintPlanning.bind(this)(Data);
+			await APIHelper.updateSprintPlanning.bind(this)(Data);
+			this.setAvailableEfforts();
 			this.getView().byId("EffortTable").getColumns()[0].setWidth("15%")
 			this.getView().byId("EffortTable").getColumns()[0].setLabel("Efforts");
 
@@ -3512,6 +3508,11 @@ sap.ui.define([
 							var sText = sap.ui.getCore().byId("confirmationSummary").getValue();
 							let itemKey = this.oConfirmDialog.getTitle().split(": ")[1];
 							var item = this.getView().getModel("BacklogsModel").getData().items.filter((a) => a.key == itemKey)[0];
+							if (!item) {
+								MessageToast.show("Item not found. Please try again.");
+								this.oConfirmDialog.close();
+								return;
+							}
 							var oPlanningData = this.getView().getModel("PlanningModel").getData();
 							// var oOriginalItem = oPlanningData.epics.filter((a) => a.epicName == item.epic)[0].jiraItem.filter((a) => a.key==item.key)[0];
 							var oCloneItem = JSON.parse(JSON.stringify(item));
@@ -3783,9 +3784,19 @@ sap.ui.define([
 			// oModel.setData(oData);
 			// oData.results.filter((a) => a.Inumber==oAppointment.employeeId)[0].appointments.push(oAppointment);
 			// this.getView().getModel().setData(oData);
-			// BaseModel.employeeLeavesDetails.push(oAppointment);
+			oAppointment.sprintDetails_ID = BaseModel.ID;
+			oAppointment.startDate = oStartDate.toISOString().split("T")[0];
+			oAppointment.endDate = oEndDate.toISOString().split("T")[0];
 			APIHelper.saveEmployeeLeave(oAppointment).then((data) => {
-				oAppointment = data;
+				if (data && data.ID) {
+					var planningData = this.getView().getModel("PlanningModel").getData();
+					if (!Array.isArray(planningData.employeeLeavesDetails)) {
+						planningData.employeeLeavesDetails = [];
+					}
+					planningData.employeeLeavesDetails.push(data);
+					this.getView().getModel("PlanningModel").setData(planningData);
+				}
+				oAppointment = data || oAppointment;
 				this.setCalendarAvailability(oAppointment, BaseModel.startDate);
 				this.getView().byId("PC1").setStartDate(strt_dt);
 			});
@@ -3793,9 +3804,18 @@ sap.ui.define([
 		},
 		handleDeleteAppointment: async function (oEvent) {
 			this.byId('detailsPopover').close();
-			var id = oEvent.getSource().getBindingContext().getObject().id;
+			var oLeaveObj = oEvent.getSource().getBindingContext().getObject();
+			var id = oLeaveObj.ID || oLeaveObj.id;
 			if (id) {
 				APIHelper.deleteLeaveAppointment(id);
+				// Also remove from PlanningModel so it won't be re-synced on next save
+				var planningData = this.getView().getModel("PlanningModel").getData();
+				if (Array.isArray(planningData.employeeLeavesDetails)) {
+					planningData.employeeLeavesDetails = planningData.employeeLeavesDetails.filter(
+						l => l.ID !== id && l.id !== id
+					);
+					this.getView().getModel("PlanningModel").setData(planningData);
+				}
 			}
 			var oData = oEvent.getSource().getModel().getData();
 			let sPath = oEvent.getSource().getBindingContext().sPath.split("/");
@@ -4234,7 +4254,7 @@ sap.ui.define([
 			var i = '{"fields": {},"transition": {"id":' + t + "}}";
 			jQuery.ajax({
 				type: "POST",
-				url: "http://10.236.6.63:8085/hello-jira-2.0/DispatchPostCall",
+				url: "/jira-proxy",
 				cache: false,
 				dataType: "json",
 				data: {
@@ -4281,7 +4301,7 @@ sap.ui.define([
 			var u = '{"timeSpentSeconds":"' + t * 3600 + '","comment":"' + r + '"}'; //,"started":"' + n + '"}';
 			jQuery.ajax({
 				type: "POST",
-				url: "http://10.236.6.63:8085/hello-jira-2.0/DispatchPostCall",
+				url: "/jira-proxy",
 				cache: false,
 				dataType: "json",
 				data: {

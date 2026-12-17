@@ -15,10 +15,21 @@ server:
       afterMiddleware: compression
       mountPath: /odata/v4/capacity-planning
       configuration:
-        target: https://port4004-workspaces-ws-75blk.eu12.int.applicationstudio.cloud.sap
+        target: http://localhost:4004
         changeOrigin: true
         secure: false
         debug: true
+    - name: mock-user-api
+      afterMiddleware: compression
+      mountPath: /services/userapi
+      configuration:
+        name: C5375739
+        firstName: Tophan
+        lastName: Palei
+        email: tophan.palei@sap.com
+    - name: jira-proxy
+      afterMiddleware: compression
+      mountPath: /jira-proxy
 
 builder:
   customTasks:
@@ -46,3 +57,20 @@ builder:
       afterTask: webide-extension-task-lint
       configuration:
         nameSpace: Capacity-Planning
+
+---
+specVersion: '3.0'
+kind: extension
+type: server-middleware
+metadata:
+  name: mock-user-api
+middleware:
+  path: middleware/mock-user-api/index.js
+---
+specVersion: '3.0'
+kind: extension
+type: server-middleware
+metadata:
+  name: jira-proxy
+middleware:
+  path: middleware/jira-proxy/index.js

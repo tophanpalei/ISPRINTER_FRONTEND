@@ -20,14 +20,14 @@
     "lint": "eslint"
   },
   "ui5": {
-"dependencies": [
-    "@sap/ui5-builder-webide-extension",
-    "ui5-middleware-proxy"
-  ]
+    "dependencies": [
+      "@sap/ui5-builder-webide-extension",
+      "ui5-middleware-proxy"
+    ]
   },
   "husky": {
     "hooks": {
-      "pre-commit": "npm lint"
+      "pre-commit": "npm run lint"
     }
   },
   "private": "true"

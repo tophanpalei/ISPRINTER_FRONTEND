@@ -139,26 +139,21 @@
 							<!--	visible="{vrModel>type}"-->
 						</ui:template>
 					</ui:Column>
-					<ui:Column width="18%" hAlign="Left">
+					<ui:Column width="22%" hAlign="Left">
 						<Label text="Quick Actions"/>
 						<ui:template>
-							<l:VerticalLayout class="sapUiContentPadding">
-								<Button width="9rem" text="Log work" press="onPressWorklog" visible="{vrModel>type}">
+							<HBox>
+								<Button width="8.5rem" text="Log work" press="onPressWorklog" visible="{vrModel>type}" class="sapUiTinyMarginEnd">
 									<dependents>
 										<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.worklog" type="XML"/>
 									</dependents>
 								</Button>
-								<Button width="9rem" text="Change status" press="onPressStatus">
+								<Button width="9.5rem" text="Change status" press="onPressStatus">
 									<dependents>
 										<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.status" type="XML"/>
 									</dependents>
 								</Button>
-								<!--<Button width="9rem" text="DoD Confirmation" press="onPressDoD">-->
-								<!--	<dependents>-->
-								<!--		<core:Fragment fragmentName="Capacity-Planning.Capacity_Planning_App.fragments.DoDConfirmation" type="XML"/>-->
-								<!--	</dependents>-->
-								<!--</Button>-->
-							</l:VerticalLayout>
+							</HBox>
 						</ui:template>
 					</ui:Column>
 				</ui:columns>
